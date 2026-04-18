@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Địa lý 10 - Trắc nghiệm Đúng/Sai</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #eef2f3; color: #333; }
+        .quiz-container { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2980b9; border-bottom: 3px solid #3498db; padding-bottom: 15px; }
+        .question-block { margin-bottom: 40px; border-bottom: 2px dashed #ddd; padding-bottom: 20px; }
+        .question-title { font-weight: bold; font-size: 1.2em; color: #2c3e50; margin-bottom: 10px; display: block; }
+        .context { background: #f9f9f9; padding: 15px; border-left: 5px solid #3498db; margin-bottom: 15px; font-style: italic; font-size: 0.95em; text-align: justify; }
+        .option-item { margin: 15px 0; padding: 10px; border-radius: 8px; background: #fff; border: 1px solid #eee; }
+        .radio-group { margin-top: 10px; display: flex; gap: 20px; }
+        .radio-group label { cursor: pointer; font-weight: bold; }
+        .result-msg { display: none; margin-top: 10px; padding: 10px; border-radius: 5px; font-weight: 500; font-size: 0.9em; }
+        .correct { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .incorrect { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .explanation { display: block; margin-top: 5px; font-weight: normal; font-style: normal; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 5px; }
+        #submit-btn { width: 100%; padding: 15px; background: #27ae60; color: white; border: none; border-radius: 8px; font-size: 1.2em; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        #submit-btn:hover { background: #219150; }
+        #final-score { margin-top: 30px; text-align: center; font-size: 1.5em; font-weight: bold; color: #d35400; display: none; background: #fff3e0; padding: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Hệ thống Ôn tập Địa lý 10</h1>
+    <form id="quiz-form">
+        <div id="questions-list"></div>
+        <button type="button" id="submit-btn" onclick="checkQuiz()">Nộp bài & Kiểm tra kết quả</button>
+    </form>
+    <div id="final-score"></div>
+</div>
+
+<script>
+    const geoData = [
+        {
+            id: 1,
+            ctx: "Công nghiệp điện tử - tin học là một ngành công nghiệp trẻ... đòi hỏi hàm lượng chất xám cao và ít gây ô nhiễm môi trường.",
+            items: [
+                { id: "1a", text: "a) Đây là ngành công nghiệp hiện đại, đóng vai trò chủ đạo trong việc đưa nền kinh tế thế giới sang giai đoạn hậu công nghiệp.", ans: "Đ", exp: "Ngành này là hạt nhân của cách mạng khoa học kĩ thuật hiện đại." },
+                { id: "1b", text: "b) Ngành công nghiệp điện tử - tin học đòi hỏi diện tích mặt bằng rộng lớn để xây dựng các nhà máy sản xuất quy mô khổng lồ.", ans: "S", exp: "Ngành này ít tiêu tốn diện tích so với công nghiệp nặng truyền thống." },
+                { id: "1c", text: "c) Sự phân bố của ngành này phụ thuộc chặt chẽ vào nguồn lao động có trình độ chuyên môn kỹ thuật cao và các trung tâm nghiên cứu.", ans: "Đ", exp: "Chất xám là nhân tố quan trọng nhất của ngành này." },
+                { id: "1d", text: "d) Các quốc gia đang phát triển hoàn toàn không có khả năng tham gia vào chuỗi sản xuất của ngành công nghiệp này.", ans: "S", exp: "Các nước đang phát triển tham gia mạnh ở khâu lắp ráp, gia công." }
+            ]
+        },
+        {
+            id: 2,
+            ctx: "Trong bối cảnh biến đổi khí hậu toàn cầu, việc chuyển dịch từ năng lượng hóa thạch sang năng lượng tái tạo là một xu thế tất yếu...",
+            items: [
+                { id: "2a", text: "a) Phát triển năng lượng tái tạo là giải pháp then chốt để thực hiện định hướng 'tăng trưởng xanh'.", ans: "Đ", exp: "Giúp giảm phát thải CO2 và bảo vệ môi trường." },
+                { id: "2b", text: "b) Năng lượng tái tạo có ưu điểm là vô tận, sạch nhưng hiện nay vẫn gặp thách thức về chi phí công nghệ và tính ổn định.", ans: "Đ", exp: "Phụ thuộc thời tiết và vốn đầu tư công nghệ cao." },
+                { id: "2c", text: "c) Việc sử dụng năng lượng hóa thạch không gây ra bất kỳ tác động tiêu cực nào đến môi trường và sức khỏe con người.", ans: "S", exp: "Gây ô nhiễm không khí và biến đổi khí hậu cực kỳ nghiêm trọng." },
+                { id: "2d", text: "d) Định hướng phát triển công nghiệp trong tương lai là ưu tiên các ngành tiêu tốn nhiều tài nguyên và lao động giá rẻ.", ans: "S", exp: "Xu thế là công nghệ cao, tiết kiệm tài nguyên và bảo vệ môi trường." }
+            ]
+        },
+        {
+            id: 3,
+            ctx: "Công nghiệp khai thác dầu khí cung cấp nguồn năng lượng quan trọng... Tuy nhiên, việc khai thác luôn tiềm ẩn rủi ro cho hệ sinh thái biển.",
+            items: [
+                { id: "3a", text: "a) Các nước có sản lượng khai thác dầu mỏ lớn nhất thế giới hiện nay tập trung chủ yếu ở khu vực Trung Đông, Bắc Mỹ và LB Nga.", ans: "Đ", exp: "Đây là các vùng mỏ lớn nhất hành tinh." },
+                { id: "3b", text: "b) Công nghiệp hóa dầu chỉ sản xuất ra xăng dầu chứ không tạo ra các sản phẩm khác như nhựa hay sợi tổng hợp.", ans: "S", exp: "Hóa dầu tạo ra cực kỳ nhiều sản phẩm như nhựa, sơn, sợi, thuốc..." },
+                { id: "3c", text: "c) Việc tràn dầu trong quá trình khai thác và vận chuyển là một trong những nguyên nhân gây ô nhiễm môi trường biển nghiêm trọng nhất.", ans: "Đ", exp: "Dầu loang làm chết sinh vật biển và phá hủy bờ biển." },
+                { id: "3d", text: "d) Trữ lượng dầu mỏ là vô tận, vì vậy con người có thể khai thác tối đa mà không cần lo lắng về sự cạn kiệt.", ans: "S", exp: "Dầu mỏ là tài nguyên không tái tạo, sẽ cạn kiệt trong tương lai." }
+            ]
+        },
+        {
+            id: 4,
+            ctx: "Phát triển công nghiệp xanh là mô hình sản xuất giảm thiểu tối đa tác động tiêu cực đến môi trường...",
+            items: [
+                { id: "4a", text: "a) Tái chế rác thải công nghiệp giúp tiết kiệm chi phí nguyên liệu và giảm áp lực lên các bãi chôn lấp rác.", ans: "Đ", exp: "Tăng hiệu quả sử dụng tài nguyên." },
+                { id: "4b", text: "b) Các doanh nghiệp áp dụng công nghệ lọc khí thải, xử lý nước đạt chuẩn trước khi xả ra môi trường là biểu hiện của phát triển bền vững.", ans: "Đ", exp: "Đảm bảo không gây hại cho cộng đồng và hệ sinh thái." },
+                { id: "4c", text: "c) Trong tương lai, các ngành công nghiệp gây ô nhiễm nặng (như luyện kim, hóa chất) sẽ bị loại bỏ hoàn toàn và không còn tồn tại.", ans: "S", exp: "Các ngành này vẫn cần thiết nhưng phải chuyển đổi sang công nghệ sạch." },
+                { id: "4d", text: "d) Việc sử dụng các vật liệu mới, vật liệu phân hủy sinh học trong sản xuất giúp giảm thiểu lượng rác thải khó phân hủy ra môi trường.", ans: "Đ", exp: "Thay thế nhựa truyền thống là ưu tiên hàng đầu." }
+            ]
+        },
+        {
+            id: 5,
+            ctx: "Ngành công nghiệp thực phẩm được phân bố tương đối linh hoạt... Nguyên liệu chủ yếu là các sản phẩm từ nông nghiệp và thủy sản.",
+            items: [
+                { id: "5a", text: "a) Sản phẩm của ngành công nghiệp thực phẩm rất phong phú, đa dạng.", ans: "Đ", exp: "Bao gồm thịt, cá, sữa, bánh kẹo, đồ uống..." },
+                { id: "5b", text: "b) Ngành công nghiệp thực phẩm là cơ sở để phát triển công nghiệp điện tử - tin học.", ans: "S", exp: "Hai ngành này không có mối liên hệ hỗ trợ trực tiếp như vậy." },
+                { id: "5c", text: "c) Ngành công nghiệp thực phẩm phát triển mạnh ở các nước có nguồn nguyên liệu dồi dào, thị trường tiêu thụ lớn.", ans: "Đ", exp: "Đây là hai nhân tố chính quyết định sự phân bố." },
+                { id: "5d", text: "d) Nhân tố hàng đầu tác động đến sự phát triển và phân bố ngành công nghiệp thực phẩm là địa hình và khí hậu.", ans: "S", exp: "Nguyên liệu và thị trường tiêu thụ mới là nhân tố hàng đầu." }
+            ]
+        },
+        {
+            id: 6,
+            ctx: "Công nghiệp điện lực trên thế giới phát triển rất nhanh do nhu cầu của nền kinh tế... Sản xuất điện tập trung chủ yếu ở các nước phát triển và công nghiệp hóa.",
+            items: [
+                { id: "6a", text: "a) Ngành công nghiệp điện lực đòi hỏi nguồn vốn đầu tư lớn.", ans: "Đ", exp: "Xây dựng nhà máy và mạng lưới truyền tải rất tốn kém." },
+                { id: "6b", text: "b) Ngành công nghiệp điện lực có vai trò quan trọng trong đảm bảo an ninh quốc gia.", ans: "Đ", exp: "Năng lượng là huyết mạch của mọi hoạt động quốc gia." },
+                { id: "6c", text: "c) Các nước có sản lượng điện cao hầu hết là các nước có kinh tế phát triển hoặc dân số đông.", ans: "Đ", exp: "Ví dụ: Trung Quốc, Hoa Kỳ, Ấn Độ." },
+                { id: "6d", text: "d) Sản xuất điện tái tạo tập trung ở các nước phát triển chủ yếu là do có lực lượng lao động trình độ cao.", ans: "S", exp: "Chủ yếu do họ có vốn lớn, công nghệ hiện đại và chính sách ưu tiên." }
+            ]
+        },
+        {
+            id: 7,
+            ctx: "Tăng trưởng xanh thúc đẩy phát triển sinh kế bền vững, tạo điều kiện xóa đói giảm nghèo...",
+            items: [
+                { id: "7a", text: "a) Phát triển năng lượng tái tạo nhằm giảm tác động tiêu cực của công nghiệp đến môi trường.", ans: "Đ", exp: "Hạn chế khí thải nhà kính." },
+                { id: "7b", text: "b) Các ngành công nghiệp có công nghệ lạc hậu gây ảnh hưởng tiêu cực đến môi trường.", ans: "Đ", exp: "Gây ô nhiễm và lãng phí tài nguyên." },
+                { id: "7c", text: "c) Trong định hướng phát triển công nghiệp trong tương lai, cần phải đẩy mạnh các ngành công nghiệp khai thác tài nguyên thiên nhiên.", ans: "S", exp: "Cần hạn chế khai thác thô, chuyển sang kinh tế tri thức và công nghệ xanh." },
+                { id: "7d", text: "d) Mô hình kinh tế tuần hoàn đang làm gia tăng lượng rác thải và chất thải ra môi trường.", ans: "S", exp: "Kinh tế tuần hoàn giúp giảm rác thải bằng cách tái sử dụng phế phẩm." }
+            ]
+        },
+        {
+            id: 8,
+            ctx: "Xanh hóa trong sản xuất bằng việc việc chuyển đổi mô hình tăng trưởng theo hướng xanh hóa các ngành kinh tế...",
+            items: [
+                { id: "8a", text: "a) Phát triển công nghiệp theo hướng tăng trưởng xanh là một trong những định hướng hàng đầu của tương lai.", ans: "Đ", exp: "Để đảm bảo sự tồn tại bền vững của trái đất." },
+                { id: "8b", text: "b) Mô hình kinh tế tuần hoàn làm tiêu tốn nhiều tài nguyên thiên nhiên đầu vào hơn.", ans: "S", exp: "Ngược lại, nó giúp tiết kiệm tài nguyên đầu vào nhờ tái chế." },
+                { id: "8c", text: "c) Việc phát triển các nguồn năng lượng tái tạo vừa tạo ra hiệu quả cho kinh tế vừa cải thiện chất lượng môi trường.", ans: "Đ", exp: "Đúng với mục tiêu kép của phát triển bền vững." },
+                { id: "8d", text: "d) Phần lớn sản phẩm và chất thải của ngành công nghiệp là vật liệu khó phân hủy, vì vậy, cần triệt để không sử dụng các vật liệu này.", ans: "S", exp: "Không thể bỏ hoàn toàn ngay lập tức, cần lộ trình thay thế và công nghệ tái chế." }
+            ]
+        },
+        {
+            id: 9,
+            ctx: "Trong cơ cấu sử dụng năng lượng, than được coi là nguồn năng lượng truyền thống... Dầu khí cung cấp nguồn năng lượng và nguyên liệu quan trọng bậc nhất.",
+            items: [
+                { id: "9a", text: "a) Than có vai trò quan trọng, làm nhiên liệu cho nhà máy luyện kim.", ans: "Đ", exp: "Than cốc là thành phần thiết yếu để luyện gang thép." },
+                { id: "9b", text: "b) Dầu mỏ là cơ sở để phân chia trình độ phát triển của các nhóm nước.", ans: "S", exp: "Trình độ phát triển dựa trên GDP, HDI, cơ cấu kinh tế... dầu mỏ chỉ là tài nguyên." },
+                { id: "9c", text: "c) Dầu mỏ là nhiên liệu quan trọng, “vàng đen” của nhiều quốc gia.", ans: "Đ", exp: "Dầu mỏ mang lại giá trị kinh tế cực lớn." },
+                { id: "9d", text: "d) Than phân bố khắp các nơi trên thế giới, tập trung nhiều ở các nước đang phát triển.", ans: "S", exp: "Than tập trung chủ yếu ở Bán cầu Bắc (Mỹ, Nga, Trung Quốc)." }
+            ]
+        },
+        {
+            id: 10,
+            ctx: "Công nghiệp điện lực là cơ sở năng lượng thiết yếu... Các quốc gia có sản lượng điện lớn là Trung Quốc, Hoa Kỳ, Ấn độ, Liên bang Nga, Nhật Bản...",
+            items: [
+                { id: "10a", text: "a) Công nghiệp điện lực là ngành thuộc công nghiệp năng lượng.", ans: "Đ", exp: "Cùng với khai thác than, dầu khí tạo nên ngành năng lượng." },
+                { id: "10b", text: "b) Điện là sản phẩm xuất khẩu thu ngoại tệ của hầu hết các quốc gia trên thế giới.", ans: "S", exp: "Điện khó lưu kho và hao hụt khi truyền tải xa nên ít quốc gia xuất khẩu chính." },
+                { id: "10c", text: "c) Công nghiệp điện lực đòi hỏi vốn đầu tư lớn, đặc biệt là hệ thống truyền tải điện.", ans: "Đ", exp: "Mạng lưới dây dẫn và trạm biến áp rất đắt tiền." },
+                { id: "10d", text: "d) Sản xuất điện tập trung chủ yếu ở các nước phát triển và một số nước đang phát triển.", ans: "Đ", exp: "Do nhu cầu sản xuất và sinh hoạt ở đây rất lớn." }
+            ]
+        },
+        {
+            id: 11,
+            ctx: "Hoạt động công nghiệp sẽ đưa vào môi trường các chất thải... Vì vậy cần áp dụng công nghệ cao nhằm tiết kiệm năng lượng, sử dụng năng lượng tái tạo...",
+            items: [
+                { id: "11a", text: "a) Hoạt động công nghiệp không tạo ra chất thải ra môi trường.", ans: "S", exp: "Công nghiệp là nguồn gây thải lớn nhất (khí, nước, rác thải)." },
+                { id: "11b", text: "b) Chất thải công nghiệp có thể làm phá vỡ cân bằng vật chất của môi trường.", ans: "Đ", exp: "Gây ô nhiễm nước, đất và không khí." },
+                { id: "11c", text: "c) Chất thải công nghiệp có ở nhiều dạng và có nồng độ chất độc hại khá thấp.", ans: "S", exp: "Ngược lại, nồng độ chất độc hại trong chất thải công nghiệp thường rất cao." },
+                { id: "11d", text: "d) Việc sử dụng công nghệ cao giúp giảm tiêu hao năng lượng và hạn chế ô nhiễm.", ans: "Đ", exp: "Công nghệ hiện đại tối ưu hóa sản xuất và xử lý thải." }
+            ]
+        },
+        {
+            id: 12,
+            ctx: "Khí thải từ các cơ sở công nghiệp gây ô nhiễm môi trường không khí, gây hiệu ứng nhà kính... Vì vậy cần thực hiện các định hướng sau:",
+            items: [
+                { id: "12a", text: "a) Phát triển công nghiệp theo hướng tăng trưởng xanh.", ans: "Đ", exp: "Đây là giải pháp bền vững lâu dài." },
+                { id: "12b", text: "b) Đẩy mạnh khai thác tài nguyên thiên nhiên để đáp ứng các nhu cầu của sản xuất và tiêu dùng.", ans: "S", exp: "Cần hạn chế khai thác thô, tăng cường tái chế." },
+                { id: "12c", text: "c) Đẩy mạnh sử dụng các nguồn năng lượng tái tạo.", ans: "Đ", exp: "Thay thế dần năng lượng hóa thạch gây ô nhiễm." },
+                { id: "12d", text: "d) Nhanh chóng xoá bỏ các ngành công nghiệp truyền thống để xây dựng các ngành công nghiệp có kĩ thuật, công nghệ cao.", ans: "S", exp: "Phải giữ lại và xanh hóa ngành truyền thống chứ không xóa bỏ hoàn toàn." }
+            ]
+        }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-list');
+        geoData.forEach(q => {
+            let html = `<div class="question-block">
+                <span class="question-title">Câu ${q.id}:</span>
+                <div class="context">${q.ctx}</div>`;
+            
+            q.items.forEach(item => {
+                html += `
+                <div class="option-item">
+                    <div>${item.text}</div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="${item.id}" value="Đ"> Đúng</label>
+                        <label><input type="radio" name="${item.id}" value="S"> Sai</label>
+                    </div>
+                    <div id="res-${item.id}" class="result-msg"></div>
+                </div>`;
+            });
+            html += `</div>`;
+            container.innerHTML += html;
+        });
+    }
+
+    function checkQuiz() {
+        let correctCount = 0;
+        let totalItems = 0;
+
+        geoData.forEach(q => {
+            q.items.forEach(item => {
+                totalItems++;
+                const selected = document.querySelector(`input[name="${item.id}"]:checked`);
+                const msgBox = document.getElementById(`res-${item.id}`);
+                msgBox.style.display = "block";
+
+                let resultHtml = `<strong>Đáp án: ${item.ans}</strong><br><span class="explanation">${item.exp}</span>`;
+
+                if (selected && selected.value === item.ans) {
+                    correctCount++;
+                    msgBox.className = "result-msg correct";
+                    msgBox.innerHTML = "✓ Chính xác! " + resultHtml;
+                } else {
+                    msgBox.className = "result-msg incorrect";
+                    msgBox.innerHTML = (selected ? "✗ Sai rồi. " : "⚠️ Chưa chọn! ") + resultHtml;
+                }
+            });
+        });
+
+        const scoreDiv = document.getElementById('final-score');
+        scoreDiv.style.display = "block";
+        scoreDiv.innerHTML = `Kết quả: ${correctCount} / ${totalItems} ý đúng (${Math.round(correctCount/totalItems*100)}%)`;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    renderQuestions();
+</script>
+
+</body>
+</html>
