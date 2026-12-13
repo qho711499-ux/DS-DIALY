@@ -1,218 +1,1567 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn tập Địa lý 10 - Trắc nghiệm Đúng/Sai</title>
+    <title>Ôn Tập Địa Lí 11 - Cuối Học Kì I (2026 - 2027)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        },
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #eef2f3; color: #333; }
-        .quiz-container { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
-        h1 { text-align: center; color: #2980b9; border-bottom: 3px solid #3498db; padding-bottom: 15px; }
-        .question-block { margin-bottom: 40px; border-bottom: 2px dashed #ddd; padding-bottom: 20px; }
-        .question-title { font-weight: bold; font-size: 1.2em; color: #2c3e50; margin-bottom: 10px; display: block; }
-        .context { background: #f9f9f9; padding: 15px; border-left: 5px solid #3498db; margin-bottom: 15px; font-style: italic; font-size: 0.95em; text-align: justify; }
-        .option-item { margin: 15px 0; padding: 10px; border-radius: 8px; background: #fff; border: 1px solid #eee; }
-        .radio-group { margin-top: 10px; display: flex; gap: 20px; }
-        .radio-group label { cursor: pointer; font-weight: bold; }
-        .result-msg { display: none; margin-top: 10px; padding: 10px; border-radius: 5px; font-weight: 500; font-size: 0.9em; }
-        .correct { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-        .incorrect { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-        .explanation { display: block; margin-top: 5px; font-weight: normal; font-style: normal; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 5px; }
-        #submit-btn { width: 100%; padding: 15px; background: #27ae60; color: white; border: none; border-radius: 8px; font-size: 1.2em; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        #submit-btn:hover { background: #219150; }
-        #final-score { margin-top: 30px; text-align: center; font-size: 1.5em; font-weight: bold; color: #d35400; display: none; background: #fff3e0; padding: 20px; border-radius: 10px; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .tab-active {
+            border-bottom: 3px solid #0284c7;
+            color: #0284c7;
+            font-weight: 700;
+            background-color: #f0f9ff;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
-<div class="quiz-container">
-    <h1>Hệ thống Ôn tập Địa lý 10</h1>
-    <form id="quiz-form">
-        <div id="questions-list"></div>
-        <button type="button" id="submit-btn" onclick="checkQuiz()">Nộp bài & Kiểm tra kết quả</button>
-    </form>
-    <div id="final-score"></div>
-</div>
-
-<script>
-    const geoData = [
-        {
-            id: 1,
-            ctx: "Công nghiệp điện tử - tin học là một ngành công nghiệp trẻ... đòi hỏi hàm lượng chất xám cao và ít gây ô nhiễm môi trường.",
-            items: [
-                { id: "1a", text: "a) Đây là ngành công nghiệp hiện đại, đóng vai trò chủ đạo trong việc đưa nền kinh tế thế giới sang giai đoạn hậu công nghiệp.", ans: "Đ", exp: "Ngành này là hạt nhân của cách mạng khoa học kĩ thuật hiện đại." },
-                { id: "1b", text: "b) Ngành công nghiệp điện tử - tin học đòi hỏi diện tích mặt bằng rộng lớn để xây dựng các nhà máy sản xuất quy mô khổng lồ.", ans: "S", exp: "Ngành này ít tiêu tốn diện tích so với công nghiệp nặng truyền thống." },
-                { id: "1c", text: "c) Sự phân bố của ngành này phụ thuộc chặt chẽ vào nguồn lao động có trình độ chuyên môn kỹ thuật cao và các trung tâm nghiên cứu.", ans: "Đ", exp: "Chất xám là nhân tố quan trọng nhất của ngành này." },
-                { id: "1d", text: "d) Các quốc gia đang phát triển hoàn toàn không có khả năng tham gia vào chuỗi sản xuất của ngành công nghiệp này.", ans: "S", exp: "Các nước đang phát triển tham gia mạnh ở khâu lắp ráp, gia công." }
-            ]
-        },
-        {
-            id: 2,
-            ctx: "Trong bối cảnh biến đổi khí hậu toàn cầu, việc chuyển dịch từ năng lượng hóa thạch sang năng lượng tái tạo là một xu thế tất yếu...",
-            items: [
-                { id: "2a", text: "a) Phát triển năng lượng tái tạo là giải pháp then chốt để thực hiện định hướng 'tăng trưởng xanh'.", ans: "Đ", exp: "Giúp giảm phát thải CO2 và bảo vệ môi trường." },
-                { id: "2b", text: "b) Năng lượng tái tạo có ưu điểm là vô tận, sạch nhưng hiện nay vẫn gặp thách thức về chi phí công nghệ và tính ổn định.", ans: "Đ", exp: "Phụ thuộc thời tiết và vốn đầu tư công nghệ cao." },
-                { id: "2c", text: "c) Việc sử dụng năng lượng hóa thạch không gây ra bất kỳ tác động tiêu cực nào đến môi trường và sức khỏe con người.", ans: "S", exp: "Gây ô nhiễm không khí và biến đổi khí hậu cực kỳ nghiêm trọng." },
-                { id: "2d", text: "d) Định hướng phát triển công nghiệp trong tương lai là ưu tiên các ngành tiêu tốn nhiều tài nguyên và lao động giá rẻ.", ans: "S", exp: "Xu thế là công nghệ cao, tiết kiệm tài nguyên và bảo vệ môi trường." }
-            ]
-        },
-        {
-            id: 3,
-            ctx: "Công nghiệp khai thác dầu khí cung cấp nguồn năng lượng quan trọng... Tuy nhiên, việc khai thác luôn tiềm ẩn rủi ro cho hệ sinh thái biển.",
-            items: [
-                { id: "3a", text: "a) Các nước có sản lượng khai thác dầu mỏ lớn nhất thế giới hiện nay tập trung chủ yếu ở khu vực Trung Đông, Bắc Mỹ và LB Nga.", ans: "Đ", exp: "Đây là các vùng mỏ lớn nhất hành tinh." },
-                { id: "3b", text: "b) Công nghiệp hóa dầu chỉ sản xuất ra xăng dầu chứ không tạo ra các sản phẩm khác như nhựa hay sợi tổng hợp.", ans: "S", exp: "Hóa dầu tạo ra cực kỳ nhiều sản phẩm như nhựa, sơn, sợi, thuốc..." },
-                { id: "3c", text: "c) Việc tràn dầu trong quá trình khai thác và vận chuyển là một trong những nguyên nhân gây ô nhiễm môi trường biển nghiêm trọng nhất.", ans: "Đ", exp: "Dầu loang làm chết sinh vật biển và phá hủy bờ biển." },
-                { id: "3d", text: "d) Trữ lượng dầu mỏ là vô tận, vì vậy con người có thể khai thác tối đa mà không cần lo lắng về sự cạn kiệt.", ans: "S", exp: "Dầu mỏ là tài nguyên không tái tạo, sẽ cạn kiệt trong tương lai." }
-            ]
-        },
-        {
-            id: 4,
-            ctx: "Phát triển công nghiệp xanh là mô hình sản xuất giảm thiểu tối đa tác động tiêu cực đến môi trường...",
-            items: [
-                { id: "4a", text: "a) Tái chế rác thải công nghiệp giúp tiết kiệm chi phí nguyên liệu và giảm áp lực lên các bãi chôn lấp rác.", ans: "Đ", exp: "Tăng hiệu quả sử dụng tài nguyên." },
-                { id: "4b", text: "b) Các doanh nghiệp áp dụng công nghệ lọc khí thải, xử lý nước đạt chuẩn trước khi xả ra môi trường là biểu hiện của phát triển bền vững.", ans: "Đ", exp: "Đảm bảo không gây hại cho cộng đồng và hệ sinh thái." },
-                { id: "4c", text: "c) Trong tương lai, các ngành công nghiệp gây ô nhiễm nặng (như luyện kim, hóa chất) sẽ bị loại bỏ hoàn toàn và không còn tồn tại.", ans: "S", exp: "Các ngành này vẫn cần thiết nhưng phải chuyển đổi sang công nghệ sạch." },
-                { id: "4d", text: "d) Việc sử dụng các vật liệu mới, vật liệu phân hủy sinh học trong sản xuất giúp giảm thiểu lượng rác thải khó phân hủy ra môi trường.", ans: "Đ", exp: "Thay thế nhựa truyền thống là ưu tiên hàng đầu." }
-            ]
-        },
-        {
-            id: 5,
-            ctx: "Ngành công nghiệp thực phẩm được phân bố tương đối linh hoạt... Nguyên liệu chủ yếu là các sản phẩm từ nông nghiệp và thủy sản.",
-            items: [
-                { id: "5a", text: "a) Sản phẩm của ngành công nghiệp thực phẩm rất phong phú, đa dạng.", ans: "Đ", exp: "Bao gồm thịt, cá, sữa, bánh kẹo, đồ uống..." },
-                { id: "5b", text: "b) Ngành công nghiệp thực phẩm là cơ sở để phát triển công nghiệp điện tử - tin học.", ans: "S", exp: "Hai ngành này không có mối liên hệ hỗ trợ trực tiếp như vậy." },
-                { id: "5c", text: "c) Ngành công nghiệp thực phẩm phát triển mạnh ở các nước có nguồn nguyên liệu dồi dào, thị trường tiêu thụ lớn.", ans: "Đ", exp: "Đây là hai nhân tố chính quyết định sự phân bố." },
-                { id: "5d", text: "d) Nhân tố hàng đầu tác động đến sự phát triển và phân bố ngành công nghiệp thực phẩm là địa hình và khí hậu.", ans: "S", exp: "Nguyên liệu và thị trường tiêu thụ mới là nhân tố hàng đầu." }
-            ]
-        },
-        {
-            id: 6,
-            ctx: "Công nghiệp điện lực trên thế giới phát triển rất nhanh do nhu cầu của nền kinh tế... Sản xuất điện tập trung chủ yếu ở các nước phát triển và công nghiệp hóa.",
-            items: [
-                { id: "6a", text: "a) Ngành công nghiệp điện lực đòi hỏi nguồn vốn đầu tư lớn.", ans: "Đ", exp: "Xây dựng nhà máy và mạng lưới truyền tải rất tốn kém." },
-                { id: "6b", text: "b) Ngành công nghiệp điện lực có vai trò quan trọng trong đảm bảo an ninh quốc gia.", ans: "Đ", exp: "Năng lượng là huyết mạch của mọi hoạt động quốc gia." },
-                { id: "6c", text: "c) Các nước có sản lượng điện cao hầu hết là các nước có kinh tế phát triển hoặc dân số đông.", ans: "Đ", exp: "Ví dụ: Trung Quốc, Hoa Kỳ, Ấn Độ." },
-                { id: "6d", text: "d) Sản xuất điện tái tạo tập trung ở các nước phát triển chủ yếu là do có lực lượng lao động trình độ cao.", ans: "S", exp: "Chủ yếu do họ có vốn lớn, công nghệ hiện đại và chính sách ưu tiên." }
-            ]
-        },
-        {
-            id: 7,
-            ctx: "Tăng trưởng xanh thúc đẩy phát triển sinh kế bền vững, tạo điều kiện xóa đói giảm nghèo...",
-            items: [
-                { id: "7a", text: "a) Phát triển năng lượng tái tạo nhằm giảm tác động tiêu cực của công nghiệp đến môi trường.", ans: "Đ", exp: "Hạn chế khí thải nhà kính." },
-                { id: "7b", text: "b) Các ngành công nghiệp có công nghệ lạc hậu gây ảnh hưởng tiêu cực đến môi trường.", ans: "Đ", exp: "Gây ô nhiễm và lãng phí tài nguyên." },
-                { id: "7c", text: "c) Trong định hướng phát triển công nghiệp trong tương lai, cần phải đẩy mạnh các ngành công nghiệp khai thác tài nguyên thiên nhiên.", ans: "S", exp: "Cần hạn chế khai thác thô, chuyển sang kinh tế tri thức và công nghệ xanh." },
-                { id: "7d", text: "d) Mô hình kinh tế tuần hoàn đang làm gia tăng lượng rác thải và chất thải ra môi trường.", ans: "S", exp: "Kinh tế tuần hoàn giúp giảm rác thải bằng cách tái sử dụng phế phẩm." }
-            ]
-        },
-        {
-            id: 8,
-            ctx: "Xanh hóa trong sản xuất bằng việc việc chuyển đổi mô hình tăng trưởng theo hướng xanh hóa các ngành kinh tế...",
-            items: [
-                { id: "8a", text: "a) Phát triển công nghiệp theo hướng tăng trưởng xanh là một trong những định hướng hàng đầu của tương lai.", ans: "Đ", exp: "Để đảm bảo sự tồn tại bền vững của trái đất." },
-                { id: "8b", text: "b) Mô hình kinh tế tuần hoàn làm tiêu tốn nhiều tài nguyên thiên nhiên đầu vào hơn.", ans: "S", exp: "Ngược lại, nó giúp tiết kiệm tài nguyên đầu vào nhờ tái chế." },
-                { id: "8c", text: "c) Việc phát triển các nguồn năng lượng tái tạo vừa tạo ra hiệu quả cho kinh tế vừa cải thiện chất lượng môi trường.", ans: "Đ", exp: "Đúng với mục tiêu kép của phát triển bền vững." },
-                { id: "8d", text: "d) Phần lớn sản phẩm và chất thải của ngành công nghiệp là vật liệu khó phân hủy, vì vậy, cần triệt để không sử dụng các vật liệu này.", ans: "S", exp: "Không thể bỏ hoàn toàn ngay lập tức, cần lộ trình thay thế và công nghệ tái chế." }
-            ]
-        },
-        {
-            id: 9,
-            ctx: "Trong cơ cấu sử dụng năng lượng, than được coi là nguồn năng lượng truyền thống... Dầu khí cung cấp nguồn năng lượng và nguyên liệu quan trọng bậc nhất.",
-            items: [
-                { id: "9a", text: "a) Than có vai trò quan trọng, làm nhiên liệu cho nhà máy luyện kim.", ans: "Đ", exp: "Than cốc là thành phần thiết yếu để luyện gang thép." },
-                { id: "9b", text: "b) Dầu mỏ là cơ sở để phân chia trình độ phát triển của các nhóm nước.", ans: "S", exp: "Trình độ phát triển dựa trên GDP, HDI, cơ cấu kinh tế... dầu mỏ chỉ là tài nguyên." },
-                { id: "9c", text: "c) Dầu mỏ là nhiên liệu quan trọng, “vàng đen” của nhiều quốc gia.", ans: "Đ", exp: "Dầu mỏ mang lại giá trị kinh tế cực lớn." },
-                { id: "9d", text: "d) Than phân bố khắp các nơi trên thế giới, tập trung nhiều ở các nước đang phát triển.", ans: "S", exp: "Than tập trung chủ yếu ở Bán cầu Bắc (Mỹ, Nga, Trung Quốc)." }
-            ]
-        },
-        {
-            id: 10,
-            ctx: "Công nghiệp điện lực là cơ sở năng lượng thiết yếu... Các quốc gia có sản lượng điện lớn là Trung Quốc, Hoa Kỳ, Ấn độ, Liên bang Nga, Nhật Bản...",
-            items: [
-                { id: "10a", text: "a) Công nghiệp điện lực là ngành thuộc công nghiệp năng lượng.", ans: "Đ", exp: "Cùng với khai thác than, dầu khí tạo nên ngành năng lượng." },
-                { id: "10b", text: "b) Điện là sản phẩm xuất khẩu thu ngoại tệ của hầu hết các quốc gia trên thế giới.", ans: "S", exp: "Điện khó lưu kho và hao hụt khi truyền tải xa nên ít quốc gia xuất khẩu chính." },
-                { id: "10c", text: "c) Công nghiệp điện lực đòi hỏi vốn đầu tư lớn, đặc biệt là hệ thống truyền tải điện.", ans: "Đ", exp: "Mạng lưới dây dẫn và trạm biến áp rất đắt tiền." },
-                { id: "10d", text: "d) Sản xuất điện tập trung chủ yếu ở các nước phát triển và một số nước đang phát triển.", ans: "Đ", exp: "Do nhu cầu sản xuất và sinh hoạt ở đây rất lớn." }
-            ]
-        },
-        {
-            id: 11,
-            ctx: "Hoạt động công nghiệp sẽ đưa vào môi trường các chất thải... Vì vậy cần áp dụng công nghệ cao nhằm tiết kiệm năng lượng, sử dụng năng lượng tái tạo...",
-            items: [
-                { id: "11a", text: "a) Hoạt động công nghiệp không tạo ra chất thải ra môi trường.", ans: "S", exp: "Công nghiệp là nguồn gây thải lớn nhất (khí, nước, rác thải)." },
-                { id: "11b", text: "b) Chất thải công nghiệp có thể làm phá vỡ cân bằng vật chất của môi trường.", ans: "Đ", exp: "Gây ô nhiễm nước, đất và không khí." },
-                { id: "11c", text: "c) Chất thải công nghiệp có ở nhiều dạng và có nồng độ chất độc hại khá thấp.", ans: "S", exp: "Ngược lại, nồng độ chất độc hại trong chất thải công nghiệp thường rất cao." },
-                { id: "11d", text: "d) Việc sử dụng công nghệ cao giúp giảm tiêu hao năng lượng và hạn chế ô nhiễm.", ans: "Đ", exp: "Công nghệ hiện đại tối ưu hóa sản xuất và xử lý thải." }
-            ]
-        },
-        {
-            id: 12,
-            ctx: "Khí thải từ các cơ sở công nghiệp gây ô nhiễm môi trường không khí, gây hiệu ứng nhà kính... Vì vậy cần thực hiện các định hướng sau:",
-            items: [
-                { id: "12a", text: "a) Phát triển công nghiệp theo hướng tăng trưởng xanh.", ans: "Đ", exp: "Đây là giải pháp bền vững lâu dài." },
-                { id: "12b", text: "b) Đẩy mạnh khai thác tài nguyên thiên nhiên để đáp ứng các nhu cầu của sản xuất và tiêu dùng.", ans: "S", exp: "Cần hạn chế khai thác thô, tăng cường tái chế." },
-                { id: "12c", text: "c) Đẩy mạnh sử dụng các nguồn năng lượng tái tạo.", ans: "Đ", exp: "Thay thế dần năng lượng hóa thạch gây ô nhiễm." },
-                { id: "12d", text: "d) Nhanh chóng xoá bỏ các ngành công nghiệp truyền thống để xây dựng các ngành công nghiệp có kĩ thuật, công nghệ cao.", ans: "S", exp: "Phải giữ lại và xanh hóa ngành truyền thống chứ không xóa bỏ hoàn toàn." }
-            ]
-        }
-    ];
-
-    function renderQuestions() {
-        const container = document.getElementById('questions-list');
-        geoData.forEach(q => {
-            let html = `<div class="question-block">
-                <span class="question-title">Câu ${q.id}:</span>
-                <div class="context">${q.ctx}</div>`;
-            
-            q.items.forEach(item => {
-                html += `
-                <div class="option-item">
-                    <div>${item.text}</div>
-                    <div class="radio-group">
-                        <label><input type="radio" name="${item.id}" value="Đ"> Đúng</label>
-                        <label><input type="radio" name="${item.id}" value="S"> Sai</label>
+    <!-- Top Header & Progress Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- Title & Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-ocean-600 to-brand-600 text-white flex items-center justify-center shadow-md shrink-0">
+                        <i data-lucide="globe-2" class="w-6 h-6"></i>
                     </div>
-                    <div id="res-${item.id}" class="result-msg"></div>
-                </div>`;
-            });
-            html += `</div>`;
-            container.innerHTML += html;
-        });
-    }
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">ĐỊA LÍ 11 – CUỐI HỌC KÌ I</h1>
+                            <span class="px-2.5 py-0.5 text-xs font-semibold bg-ocean-100 text-ocean-700 rounded-full">NH: 2026 - 2027</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500">Đề cương ôn tập tương tác • Chuyên đề EU & Khu vực Đông Nam Á</p>
+                    </div>
+                </div>
 
-    function checkQuiz() {
-        let correctCount = 0;
-        let totalItems = 0;
+                <!-- Overall Score & Reset Controls -->
+                <div class="flex items-center justify-between md:justify-end gap-2.5 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                    <div class="flex items-center gap-3 px-2">
+                        <div>
+                            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Tiến độ làm bài</div>
+                            <div class="text-sm font-bold text-slate-800"><span id="progress-count">0</span> / 92 câu</div>
+                        </div>
+                        <div class="h-7 w-px bg-slate-200"></div>
+                        <div>
+                            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Điểm số</div>
+                            <div id="header-score-display" class="text-sm font-bold text-slate-500">Chưa nộp bài</div>
+                        </div>
+                    </div>
+                    <button id="btn-submit-header" onclick="openSubmitModal()" class="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-ocean-600 to-brand-600 hover:from-ocean-700 hover:to-brand-700 rounded-lg shadow-sm transition cursor-pointer">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>Nộp bài</span>
+                    </button>
+                    <button onclick="openResetModal()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition cursor-pointer" title="Làm lại từ đầu">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Làm lại</span>
+                    </button>
+                </div>
+            </div>
 
-        geoData.forEach(q => {
-            q.items.forEach(item => {
-                totalItems++;
-                const selected = document.querySelector(`input[name="${item.id}"]:checked`);
-                const msgBox = document.getElementById(`res-${item.id}`);
-                msgBox.style.display = "block";
+            <!-- Visual Progress Bar -->
+            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mt-3">
+                <div id="progress-bar" class="bg-gradient-to-r from-ocean-500 to-brand-500 h-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
 
-                let resultHtml = `<strong>Đáp án: ${item.ans}</strong><br><span class="explanation">${item.exp}</span>`;
+        <!-- Navigation Tabs -->
+        <nav class="max-w-6xl mx-auto px-2 sm:px-6 flex overflow-x-auto no-scrollbar border-t border-slate-100">
+            <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn tab-active flex items-center gap-2 px-4 py-3 text-sm whitespace-nowrap transition cursor-pointer">
+                <span class="w-5 h-5 rounded-md bg-ocean-600 text-white text-xs flex items-center justify-center font-bold">I</span>
+                <span>Nhiều lựa chọn (67)</span>
+            </button>
+            <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium text-slate-600 hover:text-ocean-600 whitespace-nowrap transition cursor-pointer">
+                <span class="w-5 h-5 rounded-md bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold">II</span>
+                <span>Đúng / Sai (9)</span>
+            </button>
+            <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium text-slate-600 hover:text-ocean-600 whitespace-nowrap transition cursor-pointer">
+                <span class="w-5 h-5 rounded-md bg-slate-200 text-slate-700 text-xs flex items-center justify-center font-bold">III</span>
+                <span>Trả lời ngắn (16)</span>
+            </button>
+            <button onclick="switchTab('part4')" id="tab-part4" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium text-slate-600 hover:text-ocean-600 whitespace-nowrap transition cursor-pointer">
+                <span class="w-5 h-5 rounded-md bg-brand-600 text-white text-xs flex items-center justify-center font-bold">B</span>
+                <span>Tự luận (8)</span>
+            </button>
+        </nav>
+    </header>
 
-                if (selected && selected.value === item.ans) {
-                    correctCount++;
-                    msgBox.className = "result-msg correct";
-                    msgBox.innerHTML = "✓ Chính xác! " + resultHtml;
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- ==================== BẢNG TỔNG KẾT KẾT QUẢ SAU KHI NỘP BÀI ==================== -->
+        <div id="exam-result-banner" class="hidden mb-6 bg-white rounded-2xl border-2 border-brand-500 shadow-md overflow-hidden fade-in">
+            <div class="bg-gradient-to-r from-ocean-700 via-ocean-600 to-brand-600 px-5 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="award" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold tracking-tight">KẾT QUẢ BÀI THI TRẮC NGHIỆM ĐỊA LÍ 11</h2>
+                        <p class="text-xs text-ocean-100">Đã khóa bài làm. Bạn có thể xem chi tiết đáp án đúng/sai và lời giải bên dưới từng câu.</p>
+                    </div>
+                </div>
+                <button onclick="openResetModal()" class="px-4 py-2 rounded-xl bg-white text-ocean-700 hover:bg-ocean-50 text-xs font-bold shadow-xs transition cursor-pointer self-start sm:self-center shrink-0">
+                    Làm lại bài thi mới
+                </button>
+            </div>
+            <div class="p-4 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 bg-slate-50/60">
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                    <span class="text-xs font-medium text-slate-500">Tổng điểm quy đổi (Thang 10)</span>
+                    <div class="mt-1 flex items-baseline gap-1.5">
+                        <span id="res-total-score" class="text-2xl sm:text-3xl font-extrabold text-brand-600">0.00</span>
+                        <span class="text-xs font-semibold text-slate-400">/ 10 điểm</span>
+                    </div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                    <span class="text-xs font-medium text-slate-500">Phần I (67 câu nhiều lựa chọn)</span>
+                    <div class="mt-1">
+                        <div class="text-base font-bold text-slate-800"><span id="res-p1-correct" class="text-brand-600">0</span>/67 câu đúng</div>
+                        <div class="text-xs text-slate-500 mt-0.5">Điểm: <strong id="res-p1-score" class="text-ocean-700">0.00</strong> / 4.50đ</div>
+                    </div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                    <span class="text-xs font-medium text-slate-500">Phần II (9 câu – 36 ý Đúng/Sai)</span>
+                    <div class="mt-1">
+                        <div class="text-base font-bold text-slate-800"><span id="res-p2-correct" class="text-brand-600">0</span>/36 ý đúng</div>
+                        <div class="text-xs text-slate-500 mt-0.5">Điểm: <strong id="res-p2-score" class="text-ocean-700">0.00</strong> / 3.50đ</div>
+                    </div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                    <span class="text-xs font-medium text-slate-500">Phần III (16 câu trả lời ngắn)</span>
+                    <div class="mt-1">
+                        <div class="text-base font-bold text-slate-800"><span id="res-p3-correct" class="text-brand-600">0</span>/16 câu đúng</div>
+                        <div class="text-xs text-slate-500 mt-0.5">Điểm: <strong id="res-p3-score" class="text-ocean-700">0.00</strong> / 2.00đ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== TAB 1: PHẦN I (67 CÂU) ==================== -->
+        <section id="section-part1" class="fade-in">
+            <!-- Control Bar for Part I -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (67 câu)</h2>
+                    <p id="p1-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Chọn 1 đáp án cho mỗi câu. Bạn có thể thay đổi lựa chọn thoải mái trước khi bấm <strong>Nộp bài</strong>.</p>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <!-- Filter Buttons -->
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                        <button onclick="setFilterP1('all')" id="filter-all" class="filter-p1-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-ocean-700 shadow-sm cursor-pointer">Tất cả (67)</button>
+                        <button onclick="setFilterP1('unanswered')" id="filter-unanswered" class="filter-p1-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">Chưa làm</button>
+                        <button onclick="setFilterP1('wrong')" id="filter-wrong" class="filter-p1-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer hidden">Làm sai</button>
+                    </div>
+
+                    <!-- Study Mode Toggle -->
+                    <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-brand-200 bg-brand-50 text-brand-800 text-xs font-semibold cursor-pointer select-none">
+                        <input type="checkbox" id="study-mode-p1" onchange="toggleStudyModeP1()" class="w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                        <span>Chế độ Ôn tập (Xem luôn đáp án)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Score Banner Part I -->
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
+                    <div class="text-xs text-slate-500">Đã chọn</div>
+                    <div id="p1-stat-done" class="text-lg font-bold text-ocean-600 mt-0.5">0 / 67</div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
+                    <div class="text-xs text-slate-500">Trả lời đúng</div>
+                    <div id="p1-stat-correct" class="text-lg font-bold text-brand-600 mt-0.5">—</div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
+                    <div class="text-xs text-slate-500">Trả lời sai</div>
+                    <div id="p1-stat-wrong" class="text-lg font-bold text-rose-600 mt-0.5">—</div>
+                </div>
+            </div>
+
+            <!-- Questions List Part I -->
+            <div id="p1-container" class="space-y-4"></div>
+
+            <!-- Bottom Action Bar Part I -->
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                <button onclick="switchTab('part2')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2">
+                    <span>Tiếp tục sang Phần II (Đúng/Sai)</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="openSubmitModal()" class="btn-submit-bottom w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-ocean-600 to-brand-600 hover:from-ocean-700 hover:to-brand-700 text-white text-xs font-bold shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>NỘP BÀI & CHẤM ĐIỂM</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: PHẦN II (9 CÂU ĐÚNG/SAI) ==================== -->
+        <section id="section-part2" class="hidden fade-in">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">PHẦN II. Trắc nghiệm Đúng / Sai (9 câu – 36 ý)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Đọc kỹ đoạn tư liệu và chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> cho từng ý a, b, c, d. Kết quả sẽ hiển thị sau khi bấm <strong>Nộp bài</strong>.</p>
+                </div>
+                <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-brand-200 bg-brand-50 text-brand-800 text-xs font-semibold cursor-pointer select-none self-start sm:self-auto">
+                    <input type="checkbox" id="study-mode-p2" onchange="renderPart2()" class="w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                    <span>Chế độ Ôn tập (Xem luôn đáp án)</span>
+                </label>
+            </div>
+
+            <div id="p2-container" class="space-y-6"></div>
+
+            <!-- Bottom Action Bar Part II -->
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                <button onclick="switchTab('part3')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2">
+                    <span>Tiếp tục sang Phần III (Trả lời ngắn)</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="openSubmitModal()" class="btn-submit-bottom w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-ocean-600 to-brand-600 hover:from-ocean-700 hover:to-brand-700 text-white text-xs font-bold shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>NỘP BÀI & CHẤM ĐIỂM</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: PHẦN III (16 CÂU TRẢ LỜI NGẮN) ==================== -->
+        <section id="section-part3" class="hidden fade-in">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">PHẦN III. Trắc nghiệm trả lời ngắn – Tính toán số liệu (16 câu)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Nhập kết quả số (chấp nhận dấu phẩy <code>,</code> hoặc dấu chấm <code>.</code>). Bấm <strong>Nộp bài & Chấm điểm</strong> để xem đáp án và công thức giải.</p>
+                </div>
+                <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-brand-200 bg-brand-50 text-brand-800 text-xs font-semibold cursor-pointer select-none self-start sm:self-auto">
+                    <input type="checkbox" id="study-mode-p3" onchange="renderPart3()" class="w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                    <span>Chế độ Ôn tập (Xem luôn đáp án)</span>
+                </label>
+            </div>
+
+            <div id="p3-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+            <!-- Bottom Action Bar Part III -->
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                <button onclick="switchTab('part4')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-2">
+                    <span>Xem Phần B (Tự luận)</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="openSubmitModal()" class="btn-submit-bottom w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-ocean-600 to-brand-600 hover:from-ocean-700 hover:to-brand-700 text-white text-xs font-bold shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>NỘP BÀI & CHẤM ĐIỂM</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: PHẦN B (8 CÂU TỰ LUẬN) ==================== -->
+        <section id="section-part4" class="hidden fade-in">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">PHẦN B. Tự luận tổng hợp (8 câu – 1,5 điểm/câu)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Bấm vào từng câu để mở dàn ý đáp án chuẩn xác theo SGK Địa lí 11 (Kết nối tri thức với cuộc sống).</p>
+                </div>
+                <button onclick="toggleAllEssays()" id="btn-toggle-essays" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer self-start sm:self-auto">
+                    Mở tất cả đáp án
+                </button>
+            </div>
+
+            <div id="p4-container" class="space-y-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Submit Exam Confirmation Modal -->
+    <div id="submit-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+            <div class="w-12 h-12 rounded-full bg-ocean-100 text-ocean-600 flex items-center justify-center mb-4">
+                <i data-lucide="file-check-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Xác nhận nộp bài & chấm điểm?</h3>
+            <p class="text-sm text-slate-600 mt-2">Sau khi nộp bài, hệ thống sẽ khóa lựa chọn của bạn, tính điểm quy đổi thang điểm 10 và hiển thị đáp án chi tiết.</p>
+            
+            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+                <div class="flex justify-between">
+                    <span class="text-slate-600">Phần I (Nhiều lựa chọn):</span>
+                    <span id="modal-p1-status" class="font-bold text-slate-900">0 / 67 câu</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-600">Phần II (Đúng / Sai):</span>
+                    <span id="modal-p2-status" class="font-bold text-slate-900">0 / 36 ý</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-600">Phần III (Trả lời ngắn):</span>
+                    <span id="modal-p3-status" class="font-bold text-slate-900">0 / 16 câu</span>
+                </div>
+                <div id="modal-warning-unanswered" class="pt-2 border-t border-slate-200 text-amber-700 font-medium hidden">
+                    ⚠️ Bạn vẫn còn câu chưa hoàn thành. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 mt-6">
+                <button onclick="closeSubmitModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">Tiếp tục làm bài</button>
+                <button onclick="confirmSubmit()" class="px-5 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-ocean-600 to-brand-600 hover:from-ocean-700 hover:to-brand-700 text-white shadow-sm transition cursor-pointer">Xác nhận nộp bài</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal (No native confirm/alert) -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Làm lại từ đầu?</h3>
+            <p class="text-sm text-slate-600 mt-2">Toàn bộ đáp án bạn đã chọn và kết quả tính toán ở các phần sẽ bị xóa sạch để luyện tập lại từ đầu.</p>
+            <div class="flex items-center justify-end gap-3 mt-6">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">Hủy bỏ</button>
+                <button onclick="confirmReset()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer">Xác nhận xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium hidden items-center gap-2 z-50 fade-in">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400"></i>
+        <span id="toast-msg">Đã cập nhật!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500">
+            <p class="font-semibold text-slate-700">Đề cương ôn tập Địa lí Khối 11 – Cuối Học kì I (Năm học 2026 - 2027)</p>
+            <p class="mt-1">Hệ thống tự động lưu tiến độ trên trình duyệt của bạn. Chúc các em ôn tập hiệu quả và đạt điểm cao!</p>
+        </div>
+    </footer>
+
+    <!-- Application Data & Logic -->
+    <script>
+        // =========================================================================
+        // 1. DỮ LIỆU PHẦN I: 67 CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN
+        // =========================================================================
+        const part1Data = [
+            { id: 1, q: "Trong thị trường chung châu Âu, việc sản phẩm của một nước thành viên được tự do buôn bán trong toàn bộ liên minh mà không phải chịu thuế quan là biểu hiện của quyền tự do nào sau đây?", opts: ["Tự do di chuyển.", "Tự do lưu thông dịch vụ.", "Tự do lưu thông tiền vốn.", "Tự do lưu thông hàng hóa."], ans: "D", exp: "Tự do lưu thông hàng hóa cho phép sản phẩm của một nước EU được bán tự do trên toàn thị trường chung mà không chịu thuế quan hay hạn ngạch." },
+            { id: 2, q: "Dự án hợp tác sản xuất công nghệ cao nổi bật nào sau đây thể hiện sự liên kết sâu rộng giữa các nước thành viên Liên minh châu Âu trong ngành công nghiệp hàng không - vũ trụ?", opts: ["Tổ hợp sản xuất máy bay E-bớt (Airbus).", "Đường hầm giao thông dưới biển Măng-sơ.", "Hệ thống giao thông đường sắt cao tốc xuyên Âu.", "Mạng lưới truyền tải điện sạch toàn liên minh."], ans: "A", exp: "Tổ hợp sản xuất máy bay Airbus có trụ sở tại Tu-lu-dơ (Pháp) do các nước EU hợp tác sản xuất." },
+            { id: 3, q: "Cơ quan thể chế nào sau đây của Liên minh châu Âu (EU) là cơ quan quyền lực cao nhất, gồm nguyên thủ của các quốc gia thành viên và đóng vai trò quyết định hướng đi chính trị của EU?", opts: ["Hội đồng bộ trưởng EU.", "Ủy ban châu Âu.", "Hội đồng châu Âu.", "Nghị viện châu Âu."], ans: "C", exp: "Hội đồng châu Âu gồm nguyên thủ các nước thành viên, là cơ quan quyền lực cao nhất đặt ra định hướng chính trị chung." },
+            { id: 4, q: "Việc thiết lập thị trường chung châu Âu với bốn quyền tự do lưu thông nhằm mục đích chủ yếu nào sau đây?", opts: ["Xóa bỏ hoàn toàn rào cản biên giới hành chính giữa các quốc gia thành viên.", "Đưa tất cả các nước thành viên đạt mức phát triển kinh tế hoàn toàn đồng đều.", "Chuyển dịch toàn bộ cơ cấu kinh tế các nước sang tập trung vào nông nghiệp thô.", "Thúc đẩy chuyên môn hóa, tăng cường hợp tác và nâng cao sức cạnh tranh kinh tế."], ans: "D", exp: "Thị trường chung giúp tối ưu hóa nguồn lực, thúc đẩy chuyên môn hóa và nâng cao sức cạnh tranh toàn khối." },
+            { id: 5, q: "Việc EU thống nhất thực hiện mục tiêu kinh tế xanh và cắt giảm mạnh phát thải khí nhà kính phản ánh xu hướng chiến lược nào sau đây?", opts: ["Chuyển đổi sang mô hình phát triển bền vững và thích ứng với biến đổi khí hậu.", "Ưu tiên tăng trưởng kinh tế bằng mọi giá chấp nhận suy thoái môi trường.", "Ngừng hoàn toàn việc trao đổi và xuất nhập khẩu hàng hóa với các nước ngoài khối.", "Giải thể các ngành công nghiệp chế biến chế tạo để quay lại nông nghiệp thô."], ans: "A", exp: "Thỏa thuận Xanh châu Âu hướng tới phát triển bền vững, trung hòa các-bon vào năm 2050." },
+            { id: 6, q: "Việc sử dụng đồng tiền chung châu Âu (đồng ơ-rô) giúp EU tăng cường liên kết kinh tế sâu sắc nhưng cũng đặt ra thách thức vĩ mô lớn nào sau đây cho chính phủ của từng quốc gia thành viên?", opts: ["Làm mất hoàn toàn quyền tự chủ về ngân sách chi tiêu quốc phòng.", "Buộc phải đồng nhất về hệ thống thể chế chính trị và bộ máy hành chính công.", "Ngăn cản dòng vốn đầu tư trực tiếp nước ngoài dịch chuyển vào thị trường nội địa.", "Hạn chế khả năng chủ động sử dụng công cụ tỷ giá và chính sách tiền tệ độc lập."], ans: "D", exp: "Khi dùng đồng Euro, chính sách tiền tệ do Ngân hàng Trung ương châu Âu (ECB) điều hành chung, từng nước không thể tự phá giá nội tệ." },
+            { id: 7, q: "Về tự nhiên, khu vực Đông Nam Á gồm hai bộ phận là", opts: ["lục địa và hải đảo.", "đảo và quần đảo.", "lục địa và biển.", "biển và các đảo."], ans: "A", exp: "Đông Nam Á chia thành 2 bộ phận rõ rệt: Đông Nam Á lục địa và Đông Nam Á hải đảo." },
+            { id: 8, q: "Do vị trí kề sát vành đai lửa Thái Bình Dương, nên ở khu vực Đông Nam Á thường xảy ra", opts: ["bão.", "lũ lụt.", "hạn hán.", "động đất."], ans: "D", exp: "Vành đai lửa Thái Bình Dương là nơi tiếp xúc các mảng kiến tạo nên thường xuyên xảy ra động đất, núi lửa, sóng thần." },
+            { id: 9, q: "Cơ cấu giới tính của dân số khu vực Đông Nam Á có đặc điểm nổi bật nào sau đây?", opts: ["Tỉ lệ nam vượt trội hoàn toàn so với nữ.", "Tỉ lệ nam và tỉ lệ nữ tương đối cân bằng.", "Tỉ lệ nữ chiếm ưu thế tuyệt đối ở tất cả các nước.", "Mất cân bằng giới tính nghiêm trọng ở mọi độ tuổi."], ans: "B", exp: "Dân số Đông Nam Á có cơ cấu giới tính tương đối cân bằng giữa nam và nữ." },
+            { id: 10, q: "Sự khác biệt về mùa đông giữa bộ phận phía bắc Đông Nam Á lục địa và bộ phận hải đảo chủ yếu do tác động của", opts: ["các dòng biển lạnh hoạt động thường xuyên ven bờ.", "địa hình núi trẻ bị chia cắt mạnh ở phía tây.", "gió mùa Đông Bắc và vị trí địa lí ở vĩ độ cao hơn.", "dải hội tụ nhiệt đới hoạt động quanh năm."], ans: "C", exp: "Phía bắc Đông Nam Á lục địa (Bắc Việt Nam, Bắc Mi-an-ma...) nằm ở vĩ độ cao hơn và chịu ảnh hưởng trực tiếp của gió mùa Đông Bắc lạnh." },
+            { id: 11, q: "Tình trạng đô thị hóa tự phát diễn ra ở một số quốc gia Đông Nam Á chủ yếu dẫn đến hậu quả tiêu cực nào sau đây?", opts: ["Thúc đẩy sự phát triển đồng đều về trình độ kinh tế - xã hội giữa tất cả các vùng.", "Gây quá tải cho hệ thống cơ sở hạ tầng đô thị, làm gia tăng áp lực về việc làm, nhà ở.", "Làm suy giảm nhanh chóng diện tích đất trồng trọt ở nông thôn, giảm diện tích rừng.", "Giảm khả năng tiếp cận các dịch vụ y tế và giáo dục của người dân ở vùng nông thôn."], ans: "B", exp: "Đô thị hóa tự phát làm dân số đô thị tăng nhanh vượt khả năng đáp ứng của hạ tầng, gây ùn tắc, thiếu nhà ở, việc làm, ô nhiễm." },
+            { id: 12, q: "Cơ cấu kinh tế của hầu hết các quốc gia Đông Nam Á hiện nay đang có sự chuyển dịch rõ rệt theo hướng", opts: ["giảm tỉ trọng ngành dịch vụ.", "công nghiệp hóa và hiện đại hóa.", "tăng mạnh tỉ trọng nông nghiệp.", "sản xuất thuần nông tự cung tự cấp."], ans: "B", exp: "Các nước Đông Nam Á chuyển dịch cơ cấu theo hướng CNH - HĐH: giảm tỉ trọng nông-lâm-ngư nghiệp, tăng tỉ trọng công nghiệp và dịch vụ." },
+            { id: 13, q: "Cây lương thực truyền thống và quan trọng nhất của các nước ở khu vực Đông Nam Á là", opts: ["lúa mì.", "lúa mạch.", "lúa gạo.", "ngô."], ans: "C", exp: "Khí hậu nhiệt đới ẩm gió mùa và đồng bằng châu thổ màu mỡ giúp lúa gạo là cây lương thực truyền thống quan trọng nhất." },
+            { id: 14, q: "Ngành công nghiệp điện tử - tin học của nhiều nước Đông Nam Á hiện nay phát triển mạnh và tham gia sâu vào chuỗi giá trị toàn cầu chủ yếu dựa vào lợi thế nào sau đây?", opts: ["Nguồn lao động trẻ, dồi dào, có trình độ kĩ thuật và thu hút đầu tư nước ngoài.", "Nguồn tài nguyên khoáng sản kim loại màu có trữ lượng lớn nhất thế giới.", "Sự phát triển đồng bộ của hệ thống giao thông vận tải đường sắt cao tốc.", "Việc tự chủ hoàn toàn về công nghệ nguồn và các phát minh sáng chế đột phá."], ans: "A", exp: "Lao động trẻ dồi dào, tay nghề ngày càng nâng cao và chính sách thu hút FDI của các tập đoàn công nghệ lớn là động lực chính." },
+            { id: 15, q: "Việc một số quốc gia Đông Nam Á như Thái Lan, Việt Nam, Phi-líp-pin đang chú trọng phát triển hoạt động nuôi trồng thủy sản nhằm mục đích chủ yếu nào sau đây?", opts: ["Loại bỏ hoàn toàn vai trò của ngành đánh bắt hải sản ở vùng khơi xa.", "Độc quyền cung cấp các sản phẩm thủy sản đông lạnh trên thế giới.", "Đáp ứng nhu cầu ngày càng tăng và bảo vệ nguồn lợi thủy sản tự nhiên.", "Chuyển đổi toàn bộ đất rừng ngập mặn sang xây dựng các đô thị ven biển."], ans: "C", exp: "Nuôi trồng thủy sản giúp chủ động nguồn hàng xuất khẩu, đáp ứng nhu cầu thị trường và giảm áp lực khai thác quá mức tự nhiên." },
+            { id: 16, q: "Nguyên nhân chủ yếu thúc đẩy ngành du lịch ở hầu hết các quốc gia Đông Nam Á phát triển mạnh mẽ và đóng góp ngày càng lớn vào GDP là do", opts: ["có tài nguyên du lịch tự nhiên và nhân văn phong phú, độc đáo.", "tần suất và mức độ tác động của các loại thiên tai ngày càng giảm.", "các nước đều sử dụng chung một đồng tiền và miễn thị thực.", "nhà nước chu cấp chi phí cho du khách quốc tế đến khu vực."], ans: "A", exp: "Đông Nam Á sở hữu nhiều di sản thiên nhiên, bãi biển đẹp cùng nền văn hóa đặc sắc, ẩm thực phong phú." },
+            { id: 17, q: "Tổng số các nước thành viên của Liên minh châu Âu (EU) hiện nay (2020) là", opts: ["25.", "26.", "27.", "28."], ans: "C", exp: "Sau khi Vương quốc Anh rời EU (Brexit) vào tháng 1/2020, EU còn lại 27 quốc gia thành viên." },
+            { id: 18, q: "Mục tiêu chủ yếu của Liên minh châu Âu (EU) là", opts: ["xây dựng EU thành khu vực tự do và liên kết chặt chẽ.", "ngăn chặn nguy cơ xung đột giữa các dân tộc, tôn giáo.", "cùng nhau hạn chế các dòng nhập cư trái phép xảy ra.", "bảo vệ an ninh, phòng chống nguy cơ biến đổi khí hậu."], ans: "A", exp: "Theo Hiệp ước Ma-xtrích, mục tiêu tổng quát của EU là xây dựng một khu vực tự do, an ninh, công lý và liên kết chặt chẽ." },
+            { id: 19, q: "Cơ quan có nhiệm vụ lập pháp ở Liên minh châu Âu (EU) là", opts: ["Hội đồng bộ trưởng EU.", "Ủy ban châu Âu.", "Nghị viện châu Âu.", "Hội đồng châu Âu."], ans: "C", exp: "Nghị viện châu Âu (cùng với Hội đồng bộ trưởng EU) thực hiện chức năng lập pháp và thông qua ngân sách EU." },
+            { id: 20, q: "Cơ quan đặt ra các định hướng chung ở Liên minh châu Âu (EU) là", opts: ["Hội đồng châu Âu.", "Hội đồng bộ trưởng châu Âu.", "Ủy ban châu Âu.", "Nghị viện châu Âu."], ans: "A", exp: "Hội đồng châu Âu gồm các nguyên thủ quốc gia, đưa ra các định hướng và ưu tiên chính trị chung." },
+            { id: 21, q: "Thị trường chung châu Âu đảm bảo quyền tự do lưu thông cho các nước thành viên về", opts: ["con người, hàng không, y tế, văn hóa.", "hàng hóa, con người, tiền vốn, dịch vụ.", "tiền vốn, dịch vụ, văn hóa, quân sự.", "dịch vụ, du lịch, con người, giáo dục."], ans: "B", exp: "Bốn quyền tự do lưu thông cốt lõi của EU là: hàng hóa, con người (di chuyển), dịch vụ và tiền vốn." },
+            { id: 22, q: "Đặc điểm nào sau đây thể hiện rõ nét vai trò của EU với vị thế là một trung tâm thương mại hàng đầu thế giới?", opts: ["Thị trường chung rộng lớn, trị giá xuất khẩu cao và là đối tác thương mại lớn của nhiều nước.", "EU kiểm soát toàn bộ hoạt động xuất nhập khẩu hàng hóa của tất cả các châu lục.", "EU chỉ thực hiện các hoạt động giao thương nội khối mà không buôn bán với ngoài khối.", "Tất cả các mặt hàng công nghiệp của thế giới đều được sản xuất trực tiếp tại các nước EU."], ans: "A", exp: "EU chiếm tỉ trọng xuất khẩu lớn nhất thế giới (~31% năm 2021) và là đối tác thương mại hàng đầu của hơn 80 quốc gia." },
+            { id: 23, q: "Đồng tiền chung của châu Âu (đồng ơ-rô) được chính thức đưa vào giao dịch thanh toán từ năm nào sau đây?", opts: ["1997.", "1998.", "1999.", "2000."], ans: "C", exp: "Đồng Euro chính thức đưa vào giao dịch thanh toán không dùng tiền mặt từ ngày 1/1/1999 (và tiền mặt năm 2002)." },
+            { id: 24, q: "Việc hợp tác sản xuất máy bay Airbus (E-bớt) của nhiều quốc gia thành viên EU phản ánh ưu thế nổi bật nào của sự liên kết kinh tế khu vực?", opts: ["Hợp nhất các nguồn lực tài chính, khoa học và kỹ thuật để tạo ra sức mạnh cạnh tranh.", "Giảm thiểu số lượng lao động trình độ cao nhằm tiết kiệm tối đa chi phí sản xuất.", "Giúp các nước nhỏ loại bỏ hoàn toàn vai trò của các nước lớn trong công nghệ hàng không.", "Ngăn chặn sự thâm nhập của các sản phẩm hàng không từ các nước phát triển ngoài khối."], ans: "A", exp: "Airbus là biểu tượng cho sự cộng hưởng nguồn vốn, công nghệ và nhân lực của nhiều nước EU để cạnh tranh với Boeing (Hoa Kỳ)." },
+            { id: 25, q: "Việc EU thống nhất thực hiện mục tiêu kinh tế xanh và cắt giảm mạnh phát thải khí nhà kính phản ánh xu hướng chiến lược nào sau đây?", opts: ["Ưu tiên tăng trưởng kinh tế bằng mọi giá chấp nhận suy thoái môi trường.", "Ngừng hoàn toàn việc trao đổi và xuất nhập khẩu hàng hóa với các nước ngoài khối.", "Giải thể các ngành công nghiệp chế biến chế tạo để quay lại nông nghiệp thô.", "Chuyển đổi sang mô hình phát triển bền vững và thích ứng với biến đổi khí hậu."], ans: "D", exp: "Phát triển kinh tế xanh, giảm phát thải thể hiện chiến lược tăng trưởng bền vững của EU." },
+            { id: 26, q: "Đông Nam Á là cầu nối lục địa", opts: ["Phi với lục địa Ô-xtrây-li-a.", "Nam Mĩ với lục địa Ô-xtrây-li-a.", "Phi với lục địa Á - Âu.", "Á - Âu với lục địa Ô-xtrây-li-a."], ans: "D", exp: "Đông Nam Á nằm ở vị trí cầu nối giữa lục địa Á - Âu ở phía bắc và lục địa Ô-xtrây-li-a ở phía nam." },
+            { id: 27, q: "Đặc điểm tự nhiên của Đông Nam Á hải đảo là có", opts: ["địa hình bị chia cắt mạnh bởi các dãy núi lớn.", "chủ yếu là núi trẻ với nhiều núi lửa hoạt động.", "hướng các dãy núi chủ yếu tây bắc - đông nam.", "các đồng bằng phù sa do sông lớn bồi đắp nên."], ans: "B", exp: "Đông Nam Á hải đảo gồm hàng vạn đảo lớn nhỏ, địa hình chủ yếu là đồi núi trẻ và có nhiều núi lửa đang hoạt động." },
+            { id: 28, q: "Khu vực Đông Nam Á có điều kiện tự nhiên nào sau đây thuận lợi để phát triển nền nông nghiệp nhiệt đới?", opts: ["Vùng biển rộng lớn giàu tiềm năng, tài nguyên biển giàu có khoáng sản.", "Hoạt động của gió mùa với một mùa đông lạnh, khí hậu phân hóa đa dạng.", "Khí hậu nóng ẩm, hệ đất trồng phong phú, mạng lưới sông ngòi dày đặc.", "Địa hình đồi núi chiếm ưu thế nhưng chủ yếu đổi núi thấp, nhiều sông lớn."], ans: "C", exp: "Khí hậu nhiệt đới nóng ẩm, đất phù sa và đất feralit màu mỡ cùng sông ngòi dày đặc là nền tảng cho nông nghiệp nhiệt đới." },
+            { id: 29, q: "Dân số đông giúp Đông Nam Á có thuận lợi chủ yếu nào sau đây?", opts: ["Thị trường tiêu thụ rộng, dễ xuất khẩu lao động.", "Dễ xuất khẩu lao động, phát triển việc đào tạo.", "Nguồn lao động dồi dào, thị trường tiêu thụ rộng.", "Phát triển đào tạo, tạo ra được nhiều việc làm."], ans: "C", exp: "Dân số đông (>670 triệu người) mang lại nguồn lao động dồi dào và thị trường tiêu thụ nội địa rộng lớn." },
+            { id: 30, q: "Đông Nam Á có nền văn hóa phong phú đa dạng do nguyên nhân chủ yếu nào sau đây?", opts: ["Có dân số đông, nhiều quốc gia.", "Tiếp giáp giữa các đại dương lớn.", "Cầu nối giữa lục địa Á - Âu và Ô-xtrây-li-a.", "Là nơi giao thoa của nhiều nền văn hóa lớn."], ans: "D", exp: "Đông Nam Á là nơi giao thoa của nhiều nền văn minh, văn hóa lớn như Trung Hoa, Ấn Độ, Nhật Bản và phương Tây." },
+            { id: 31, q: "Cơ cấu kinh tế của hầu hết các quốc gia Đông Nam Á hiện nay đang có sự chuyển dịch rõ rệt theo hướng", opts: ["giảm tỉ trọng ngành dịch vụ.", "tăng mạnh tỉ trọng nông nghiệp.", "sản xuất thuần nông tự cung tự cấp.", "công nghiệp hóa và hiện đại hóa."], ans: "D", exp: "Quá trình CNH - HĐH làm tăng tỉ trọng ngành công nghiệp - xây dựng và dịch vụ trong GDP." },
+            { id: 32, q: "Vì sao thương mại có vai trò quan trọng trong thúc đẩy phát triển kinh tế của khu vực Đông Nam Á?", opts: ["Góp phần điều tiết, thúc đẩy sản xuất và mở rộng thị trường trao đổi hàng hóa.", "Giúp các quốc gia trong khu vực giảm sự phụ thuộc vào hoạt động sản xuất.", "Làm cho các quốc gia trong khu vực có trình độ phát triển kinh tế đồng đều.", "Giúp các quốc gia trong khu vực hạn chế hoạt động xuất khẩu và nhập khẩu."], ans: "A", exp: "Thương mại nội khối và ngoại khối kết nối sản xuất với tiêu dùng, mở rộng thị trường xuất khẩu hàng hóa." },
+            { id: 33, q: "Hiệp ước Ma-xtrích chính thức có hiệu lực và đánh dấu sự thành lập Liên minh châu Âu (EU) vào năm nào?", opts: ["1957.", "1967.", "1993.", "2009."], ans: "C", exp: "Hiệp ước Ma-xtrích có hiệu lực ngày 1/11/1993, chính thức đổi tên Cộng đồng châu Âu thành Liên minh châu Âu (EU)." },
+            { id: 34, q: "Cơ quan nào sau đây giữ vai trò là cơ quan quyền lực cao nhất của Liên minh châu Âu (EU)?", opts: ["Uỷ ban châu Âu.", "Hội đồng châu Âu.", "Nghị viện châu Âu.", "Toà án Công lí EU."], ans: "B", exp: "Hội đồng châu Âu là cơ quan quyền lực chính trị cao nhất của EU." },
+            { id: 35, q: "Tính đến năm 2021, khu vực sử dụng đồng tiền chung Ơ-rô (Ơ-rô-dôn) bao gồm bao nhiêu quốc gia thành viên EU?", opts: ["19 quốc gia.", "21 quốc gia.", "25 quốc gia.", "27 quốc gia."], ans: "A", exp: "Tính đến năm 2021, khu vực Eurozone gồm 19 quốc gia thành viên EU (đến năm 2023 Croatia gia nhập thành 20)." },
+            { id: 36, q: "Việc thiết lập thị trường chung châu Âu với bốn quyền tự do lưu thông mang lại lợi ích trực tiếp nào sau đây cho các nước thành viên?", opts: ["Thúc đẩy chuyên môn hoá sản xuất, giảm rào cản thương mại nội khối.", "Xoá bỏ hoàn toàn sự chênh lệch trình độ phát triển giữa mọi quốc gia.", "Thay thế toàn bộ các ngôn ngữ quốc gia bằng một ngôn ngữ chung duy nhất.", "Đóng cửa biên giới kinh tế, ngừng giao thương với các châu lục bên ngoài."], ans: "A", exp: "Xóa bỏ thuế quan và rào cản lưu thông giúp hàng hóa, vốn, lao động luân chuyển tự do, thúc đẩy chuyên môn hóa." },
+            { id: 37, q: "EU giữ vị thế là trung tâm thương mại hàng đầu thế giới với tỉ trọng xuất khẩu chiếm 31,0% toàn cầu chủ yếu nhờ", opts: ["nền công nghiệp chế tạo hiện đại và thị trường chung mở cửa tự do.", "nguồn tài nguyên khoáng sản và dầu mỏ trữ lượng lớn nhất thế giới.", "quy mô dân số đông nhất toàn cầu tạo sức mua nội địa khổng lồ.", "vị trí nằm hoàn toàn ở bán cầu Tây, tách biệt với các đại dương."], ans: "A", exp: "EU có nền công nghiệp phát triển trình độ cao, sản phẩm chất lượng và cơ chế thị trường chung tự do." },
+            { id: 38, q: "Việc sử dụng đồng tiền chung Ơ-rô giúp nâng cao sức cạnh tranh kinh tế của EU chủ yếu do", opts: ["xoá bỏ rủi ro chuyển đổi tiền tệ và tăng tính minh bạch về giá cả.", "tăng cường khả năng khai thác tài nguyên khoáng sản ở châu Phi.", "hạn chế sự di chuyển của lực lượng lao động giữa các nước trong khối.", "cắt giảm toàn bộ ngân sách đầu tư cho khoa học và công nghệ cao."], ans: "A", exp: "Sử dụng chung đồng Euro loại bỏ chi phí đổi tiền, rủi ro tỷ giá và giúp so sánh giá cả minh bạch." },
+            { id: 39, q: "Khu vực Đông Nam Á bao gồm bao nhiêu quốc gia với tổng diện tích tự nhiên khoảng 4,5 triệu km²?", opts: ["9 quốc gia.", "10 quốc gia.", "11 quốc gia.", "12 quốc gia."], ans: "C", exp: "Khu vực Đông Nam Á gồm 11 quốc gia (Việt Nam, Lào, Campuchia, Thái Lan, Myanmar, Malaysia, Singapore, Indonesia, Brunei, Philippines, Timor-Leste)." },
+            { id: 40, q: "Hồ nước ngọt tự nhiên lớn nhất khu vực Đông Nam Á nằm ở Cam-pu-chia là hồ nào sau đây?", opts: ["Hồ Tôn-lê Sáp.", "Hồ In-lê.", "Hồ Mê-ra."], ans: "A", exp: "Hồ Tôn-lê Sáp (Biển Hồ) ở Cam-pu-chia là hồ nước ngọt tự nhiên lớn nhất Đông Nam Á, điều tiết dòng chảy sông Mê Công." },
+            { id: 41, q: "Quốc gia nào sau đây ở khu vực Đông Nam Á hoàn toàn không có đường bờ biển trực tiếp?", opts: ["Mi-an-ma.", "Cam-pu-chia.", "Lào.", "Thái Lan."], ans: "C", exp: "Lào là quốc gia nội lục duy nhất ở Đông Nam Á không giáp biển." },
+            { id: 42, q: "Vị trí địa lí nằm ở nơi giao thoa của các vành đai sinh khoáng lớn tạo thuận lợi chủ yếu nào sau đây cho khu vực Đông Nam Á?", opts: ["Sở hữu nguồn tài nguyên khoáng sản đa dạng với nhiều loại trữ lượng lớn.", "Hình thành các hoang mạc nhiệt đới rộng lớn với nguồn cát thuỷ tinh.", "Tránh được hoàn toàn các thiên tai như động đất, núi lửa và sóng thần.", "Tạo nên kiểu khí hậu ôn đới lục địa lạnh giá ở phía bắc khu vực."], ans: "A", exp: "Nằm trên vành đai sinh khoáng Thái Bình Dương và Địa Trung Hải nên Đông Nam Á giàu thiếc, đồng, dầu mỏ, khí tự nhiên, than..." },
+            { id: 43, q: "Ngành thuỷ sản trở thành ngành kinh tế truyền thống và đóng góp khoảng 25% tổng sản lượng thuỷ sản toàn cầu của Đông Nam Á chủ yếu do", opts: ["diện tích mặt nước lớn, vùng biển rộng giàu hải sản và mạng lưới sông hồ dày đặc.", "khí hậu ôn đới hải dương mát mẻ quanh năm với nhiều dòng biển lạnh giao nhau.", "tất cả các quốc gia trong khu vực đều có đường bờ biển dài và không có đồi núi.", "trình độ công nghiệp hoá khai thác xa bờ đứng đầu thế giới từ thế kỉ XIX."], ans: "A", exp: "10/11 nước giáp biển, vùng biển rộng lớn giàu sinh vật cùng hệ thống sông ngòi, kênh rạch dày đặc thuận lợi cho cả khai thác và nuôi trồng." },
+            { id: 44, q: "Cây lương thực truyền thống và giữ vai trò quan trọng nhất của khu vực Đông Nam Á là", opts: ["lúa mì.", "lúa gạo.", "ngô.", "khoai tây."], ans: "B", exp: "Lúa gạo là cây lương thực truyền thống, đóng vai trò chủ đạo đảm bảo an ninh lương thực và xuất khẩu." },
+            { id: 45, q: "Hai quốc gia xuất khẩu gạo hàng đầu thế giới ở khu vực Đông Nam Á hiện nay là", opts: ["In-đô-nê-xi-a và Phi-líp-pin.", "Thái Lan và Việt Nam.", "Ma-lai-xi-a và Mi-an-ma.", "Cam-pu-chia và Lào."], ans: "B", exp: "Thái Lan và Việt Nam luôn nằm trong nhóm các quốc gia xuất khẩu gạo lớn nhất thế giới." },
+            { id: 46, q: "Ngành công nghiệp nào sau đây được coi là động lực chính thúc đẩy tăng trưởng kinh tế và tăng khả năng cạnh tranh của Đông Nam Á?", opts: ["Khai thác than đá.", "Cơ khí chế tạo.", "Chế biến gỗ tròn.", "Sản xuất vật liệu xây dựng."], ans: "B", exp: "Công nghiệp cơ khí chế tạo cung cấp máy móc, thiết bị, là nền tảng và động lực thúc đẩy tăng trưởng kinh tế." },
+            { id: 47, q: "Ngành công nghiệp điện tử – tin học đang trở thành ngành mũi nhọn ở nhiều nước Đông Nam Á chủ yếu dựa trên lợi thế về", opts: ["nguồn lao động trẻ, có trình độ kĩ thuật và thu hút đầu tư nước ngoài.", "trữ lượng quặng kim loại hiếm và than đá lớn nhất trên thế giới.", "nguồn nguyên liệu nông sản nhiệt đới dồi dào và thị trường nội địa.", "hệ thống cảng biển nước sâu dày đặc ở các đảo ngoài khơi xa."], ans: "A", exp: "Nguồn lao động trẻ, tiếp thu kỹ thuật nhanh cùng dòng vốn FDI lớn từ các tập đoàn đa quốc gia giúp ngành này bứt phá." },
+            { id: 48, q: "Giao thông vận tải đường biển giữ vai trò đặc biệt quan trọng trong hoạt động ngoại thương của Đông Nam Á chủ yếu do", opts: ["nằm trên tuyến hàng hải quốc tế sầm uất nối Ấn Độ Dương với Thái Bình Dương.", "mạng lưới đường sắt và đường bộ xuyên quốc gia chưa được xây dựng.", "toàn bộ các quốc gia trong khu vực đều là các quốc đảo tách biệt nhau.", "chi phí đầu tư cảng biển thấp và không chịu tác động của bão nhiệt đới."], ans: "A", exp: "Eo biển Ma-lắc-ca và Biển Đông là tuyến hàng hải huyết mạch nối liền Ấn Độ Dương và Thái Bình Dương." },
+            { id: 49, q: "Cơ quan nào sau đây của Liên minh châu Âu (EU) có vai trò điều hành, đại diện cho lợi ích chung của EU?", opts: ["Hội đồng châu Âu.", "Ủy ban Liên minh châu Âu.", "Hội đồng bộ trưởng EU.", "Nghị viện châu Âu."], ans: "B", exp: "Ủy ban châu Âu (EC) là cơ quan hành pháp, điều hành hoạt động hàng ngày và đại diện cho lợi ích chung của EU." },
+            { id: 50, q: "Theo Hiệp ước Ma-xtrích (1993), mục tiêu phối hợp hành động để giữ gìn hòa bình thuộc trụ cột nào sau đây của Liên minh châu Âu (EU)?", opts: ["Thúc đẩy kinh tế toàn khu vực.", "Hợp tác về tư pháp và nội vụ.", "Cộng đồng châu Âu.", "Chính sách đối ngoại và an ninh chung."], ans: "D", exp: "Ba trụ cột của EU theo Hiệp ước Ma-xtrích gồm: Cộng đồng châu Âu; Chính sách đối ngoại và an ninh chung; Hợp tác về tư pháp và nội vụ." },
+            { id: 51, q: "Cơ quan quyền lực cao nhất của Liên minh châu Âu (EU) là", opts: ["Hội đồng châu Âu.", "Ủy ban Liên minh châu Âu.", "Hội đồng bộ trưởng EU.", "Nghị viện châu Âu."], ans: "A", exp: "Hội đồng châu Âu là cơ quan quyền lực cao nhất của EU." },
+            { id: 52, q: "Cộng đồng kinh tế châu Âu được thành lập với bao nhiêu quốc gia thành viên ban đầu?", opts: ["7.", "9.", "8.", "6."], ans: "D", exp: "Năm 1957, Cộng đồng Kinh tế châu Âu (EEC) được thành lập bởi 6 nước: Pháp, CHLB Đức, I-ta-li-a, Bỉ, Hà Lan, Lúc-xăm-bua." },
+            { id: 53, q: "Nhận định nào sau đây không đúng với thể chế hoạt động của Liên minh châu Âu (EU)?", opts: ["Hiến pháp của các nước thành viên phải phù hợp với Hiến pháp của EU.", "Thể chế của EU ngày càng hoàn thiện theo hướng gắn kết chặt chẽ hơn.", "Thể chế của EU làm hạn chế sự kết nối của EU với các nước ngoài khối.", "Giúp cho EU ngày càng đoàn kết, thịnh vượng, nâng cao vị thế trên thế giới."], ans: "C", exp: "Thể chế EU không hạn chế mà ngược lại giúp tăng cường vị thế, mở rộng hợp tác thương mại và đối ngoại của EU với toàn thế giới." },
+            { id: 54, q: "Theo Hiệp ước Ma-xtrích (1993), mục tiêu chung của Liên minh châu Âu (EU) là", opts: ["xây dựng EU thành khu vực tự do và liên kết chặt chẽ.", "trở thành liên kết theo khu vực có nhiều thành viên nhất.", "xây dựng liên minh kinh tế với nhiều đơn vị tiền tệ.", "gia tăng hàng rào thuế quan với các nước ngoài khối."], ans: "A", exp: "Mục tiêu chung là xây dựng EU thành một khu vực tự do, an ninh, công lí và liên kết chặt chẽ." },
+            { id: 55, q: "Thị trường chung EU có ý nghĩa nào sau đây đối với phát triển kinh tế - xã hội của Liên minh châu Âu (EU)?", opts: ["Thúc đẩy chuyên môn hóa, tạo việc làm.", "Phòng chống khủng bố và tội phạm.", "Thực thi công lí một cách nhanh chóng.", "Phòng chống nhập cư bất hợp pháp."], ans: "A", exp: "Thị trường chung thúc đẩy phân công lao động, chuyên môn hóa sản xuất, tăng trưởng kinh tế và tạo thêm việc làm." },
+            { id: 56, q: "Đồng tiền chung Ơ-rô (Euro) không có ý nghĩa nào sau đây đối với Liên minh châu Âu (EU)?", opts: ["Thúc đẩy đầu tư xuyên biên giới.", "Bảo vệ nền kinh tế và hệ thống tài chính.", "Giúp cho kinh tế các nước đồng đều nhau.", "Thuận tiện cho sản xuất và kinh doanh."], ans: "C", exp: "Đồng Euro không thể làm cho trình độ phát triển kinh tế của tất cả các quốc gia đồng đều nhau." },
+            { id: 57, q: "Biểu hiện nào sau đây thể hiện sự hợp tác phát triển bền vững của Liên minh châu Âu (EU)?", opts: ["Khai thác hiệu quả tài nguyên thiên nhiên.", "Thiết lập tiêu chuẩn công nghệ và kiểm soát dữ liệu.", "Thống nhất một hệ thống tiền tệ chung.", "Xóa bỏ rào cản trong lưu thông hàng hóa và tiền vốn."], ans: "A", exp: "Khai thác hiệu quả tài nguyên, giảm phát thải khí nhà kính và bảo vệ môi trường là biểu hiện của phát triển bền vững." },
+            { id: 58, q: "Bốn quyền tự do của Liên minh châu Âu (EU) không bao gồm", opts: ["tự do lưu thông tiền vốn.", "tự do lưu thông dịch vụ.", "tự do lưu thông hàng hóa.", "tự do lưu thông dữ liệu."], ans: "D", exp: "Bốn quyền tự do của EU là: hàng hóa, dịch vụ, tiền vốn và con người (di chuyển) – không có 'tự do lưu thông dữ liệu'." },
+            { id: 59, q: "Khu vực Đông Nam Á nằm ở nơi giao thoa của các vành đai sinh khoáng nên", opts: ["có khí hậu nhiệt đới.", "khoáng sản dồi dào.", "sinh vật phong phú.", "văn hóa đa dạng."], ans: "B", exp: "Vị trí giao thoa giữa vành đai sinh khoáng Thái Bình Dương và Địa Trung Hải mang lại nguồn khoáng sản phong phú, đa dạng." },
+            { id: 60, q: "Thuận lợi nào sau đây giúp khu vực Đông Nam Á phát triển giao thông vận tải biển?", opts: ["Tiếp giáp với nhiều đại dương và biển lớn.", "Có vị trí ở trung tâm của châu Á.", "Nằm trong khoảng vĩ độ 28°B đến 10°N.", "Tiếp giáp với Đông Á và Nam Á trên đất liền."], ans: "A", exp: "Tiếp giáp Thái Bình Dương, Ấn Độ Dương và nhiều biển lớn tạo điều kiện thuận lợi để xây dựng cảng biển và phát triển hàng hải." },
+            { id: 61, q: "Các hồ tự nhiên ở Đông Nam Á không có vai trò nào sau đây?", opts: ["Điều tiết dòng chảy.", "Tích trữ nước ngọt.", "Nuôi trồng thủy sản.", "Phát triển thủy điện."], ans: "D", exp: "Hồ tự nhiên chủ yếu nằm ở vùng đồng bằng trũng (như Biển Hồ), có vai trò điều tiết nước, trữ nước ngọt, nuôi thủy sản, du lịch; thủy điện cần xây đập ở sông miền núi." },
+            { id: 62, q: "Nhận định nào sau đây đúng về tình hình phát triển kinh tế của khu vực Đông Nam Á?", opts: ["Trình độ phát triển của các nước đồng đều nhau.", "Quy mô GDP của các nước trong khu vực còn nhỏ.", "Giảm tỉ trọng khu vực dịch vụ trong cơ cấu kinh tế.", "Nhiều quốc gia thuộc nhóm nước phát triển."], ans: "B", exp: "So với thế giới và các khu vực phát triển, quy mô GDP của đa số các nước Đông Nam Á còn nhỏ và có sự chênh lệch lớn giữa các nước." },
+            { id: 63, q: "Ngành công nghiệp điện tử - tin học của Đông Nam Á", opts: ["có tốc độ tăng trưởng chậm.", "đang trở thành ngành mũi nhọn.", "chỉ phát triển ở Đông Nam Á lục địa.", "có trình độ cao hàng đầu thế giới."], ans: "B", exp: "Điện tử - tin học tăng trưởng nhanh và đang trở thành ngành công nghiệp mũi nhọn ở Xin-ga-po, Ma-lai-xi-a, Thái Lan, Việt Nam..." },
+            { id: 64, q: "Ngành công nghiệp nào sau đây của khu vực Đông Nam Á phát triển dựa trên thế mạnh về nông nghiệp nhiệt đới?", opts: ["Khai thác khoáng sản.", "Điện tử - tin học.", "Luyện kim.", "Chế biến thực phẩm."], ans: "D", exp: "Nguồn nguyên liệu dồi dào từ trồng trọt, chăn nuôi nhiệt đới và thủy sản là cơ sở phát triển công nghiệp chế biến thực phẩm." },
+            { id: 65, q: "Cảng biển nào sau đây có sản lượng hàng container thông qua lớn nhất Đông Nam Á?", opts: ["Xin-ga-po (Xin-ga-po).", "Y-an-gun (Mi-an-ma).", "Hải Phòng (Việt Nam).", "Băng Cốc (Thái Lan)."], ans: "A", exp: "Cảng Xin-ga-po nằm ở cửa ngõ eo biển Ma-lắc-ca, là cảng trung chuyển container lớn nhất Đông Nam Á và hàng đầu thế giới." },
+            { id: 66, q: "Nhận định đúng về ngành thương mại của khu vực Đông Nam Á là", opts: ["có nhiều hình thức thương mại mới.", "mặt hàng xuất khẩu còn kém đa dạng.", "là ngành quan trọng nhất của nền kinh tế.", "các đối tác lớn toàn bộ là các nước châu Á."], ans: "A", exp: "Cùng với quá trình chuyển đổi số, thương mại điện tử và các hình thức bán lẻ hiện đại phát triển mạnh ở Đông Nam Á." },
+            { id: 67, q: "Thách thức chủ yếu trong ngành đánh bắt thủy sản của khu vực Đông Nam Á là", opts: ["suy giảm nguồn lợi thủy sản.", "diện tích vùng biển nhỏ, hẹp.", "công cụ đánh bắt lạc hậu.", "thiên tai diễn ra quanh năm."], ans: "A", exp: "Khai thác quá mức ven bờ và ô nhiễm môi trường biển làm suy giảm nguồn lợi thủy sản tự nhiên." }
+        ];
+
+        // =========================================================================
+        // 2. DỮ LIỆU PHẦN II: 9 CÂU TRẮC NGHIỆM ĐÚNG / SAI
+        // =========================================================================
+        const part2Data = [
+            {
+                id: 1,
+                passage: "Bốn quyền tự do của EU là tự do di chuyển, tự do lưu thông dịch vụ, tự do lưu thông hàng hóa và tự do lưu thông tiền vốn. Công dân EU có quyền tự do sinh sống, làm việc và được bảo đảm an toàn ở bất kì đâu trong EU.",
+                items: [
+                    { key: "a", text: "Quyền tự do đi lại, tự do cư trú, chọn nghề của mọi công dân EU được đảm bảo.", ans: true, exp: "Đúng. Đây chính là nội dung cốt lõi của quyền tự do di chuyển trong EU." },
+                    { key: "b", text: "Tự do lưu thông dịch vụ bao gồm các hoạt động như vận tải, du lịch, ngân hàng và bảo hiểm.", ans: true, exp: "Đúng. Các loại hình dịch vụ này được tự do cung cấp trên toàn thị trường chung." },
+                    { key: "c", text: "Tự do lưu thông tiền vốn làm tăng mức độ rủi ro khi đầu tư vì rất khó quản lý.", ans: false, exp: "Sai. Tự do lưu thông tiền vốn giúp thu hút đầu tư, phân bổ nguồn vốn hiệu quả và có hệ thống giám sát tài chính chung." },
+                    { key: "d", text: "Xây dựng các quyền tự do giúp EU tăng cường sức mạnh cạnh tranh với các quốc gia và khu vực khác trên thế giới.", ans: true, exp: "Đúng. Thị trường thống nhất giúp giảm chi phí, tối ưu hóa quy mô và nâng cao sức cạnh tranh toàn cầu." }
+                ]
+            },
+            {
+                id: 2,
+                passage: "Đông Nam Á nằm ở phía đông nam của châu Á, là cầu nối giữa lục địa Á - Âu với lục địa Ô-xtrây-li-a. Khu vực này nằm trên tuyến đường biển quốc tế quan trọng kết nối Thái Bình Dương và Ấn Độ Dương, đồng thời là nơi giao thoa của nhiều nền văn hóa lớn trên thế giới.",
+                items: [
+                    { key: "a", text: "Khu vực Đông Nam Á là cầu nối giữa các lục địa và các đại dương lớn trên thế giới.", ans: true, exp: "Đúng. Cầu nối lục địa Á - Âu với Ô-xtrây-li-a; nối Thái Bình Dương với Ấn Độ Dương." },
+                    { key: "b", text: "Vị trí địa lí tạo điều kiện cho các quốc gia trong khu vực dễ dàng tránh tác động của các luồng di cư.", ans: false, exp: "Sai. Vị trí ngã tư đường quốc tế khiến Đông Nam Á chịu tác động mạnh của các luồng di cư và giao lưu văn hóa." },
+                    { key: "c", text: "Việc nằm trên các tuyến đường biển huyết mạch giúp khu vực phát triển mạnh ngành giao thông vận tải và dịch vụ hàng hải.", ans: true, exp: "Đúng. Thuận lợi phát triển cảng biển trung chuyển, logistics và kinh tế biển." },
+                    { key: "d", text: "Các quốc gia Đông Nam Á cần phát huy ưu thế về vị trí để mở rộng không gian phát triển kinh tế biển và hội nhập quốc tế.", ans: true, exp: "Đúng. Đây là hướng đi chiến lược giúp thúc đẩy tăng trưởng và hợp tác khu vực." }
+                ]
+            },
+            {
+                id: 3,
+                passage: "Đồng Ơ-rô được chính thức đưa vào lưu hành năm 1999, đây là kết quả của sự nhất thể hoá EU. Trên thế giới, đồng tiền chung có thể bảo vệ nền kinh tế và hệ thống tài chính của EU khỏi những khủng hoảng, giảm sự phụ thuộc vào các loại tiền tệ khác và thuận tiện cho sản xuất, kinh doanh. Trong khu vực, đồng Ơ-rô thúc đẩy đầu tư xuyên biên giới, ổn định tài chính và giúp các nước thành viên quốc gia hỗ trợ lẫn nhau. Dù vậy, đồng tiền chung vẫn tiềm ẩn những rủi ro gây khó khăn cho nền kinh tế một số nước. (Nguồn: Sách Địa Lí 11)",
+                items: [
+                    { key: "a", text: "Đồng Ơ-rô là một trong những đồng tiền có ảnh hưởng quan trọng đối với thế giới.", ans: true, exp: "Đúng. Đồng Euro là đồng tiền dự trữ và thanh toán quốc tế lớn thứ hai thế giới (sau USD)." },
+                    { key: "b", text: "Đồng Ơ-rô giúp nâng cao sức cạnh tranh của thị trường Châu Âu so với quốc tế.", ans: true, exp: "Đúng. Xóa bỏ rủi ro tỷ giá, giảm chi phí giao dịch, tạo sự ổn định vĩ mô cho doanh nghiệp EU." },
+                    { key: "c", text: "Tất cả các thành viên của EU đều sử dụng đồng tiền chung Ơ-rô.", ans: false, exp: "Sai. Chỉ các nước đáp ứng đủ tiêu chuẩn hội tụ mới gia nhập Eurozone (19/27 nước năm 2021)." },
+                    { key: "d", text: "Sự ra đời của đồng Ơ-rô là nguyên nhân chính làm tăng sự đoàn kết hoà bình trong khu vực Châu Âu.", ans: false, exp: "Sai. Đồng Euro chủ yếu mang ý nghĩa liên kết và nhất thể hóa kinh tế - tài chính, không phải nguyên nhân chính tạo nên hòa bình." }
+                ]
+            },
+            {
+                id: 4,
+                passage: "“Du lịch có vai trò ngày càng quan trọng ở Đông Nam Á. Số lượng khách du lịch và doanh thu du lịch ngày càng tăng. Năm 2019, ngành du lịch đóng góp hơn 393 tỉ USD vào GDP của khu vực. Đông Nam Á là một trong những điểm đến phổ biến của khách du lịch quốc tế và thu hút khoảng 10% tổng lượng khách du lịch toàn cầu. Các quốc gia có ngành du lịch phát triển mạnh là Thái Lan, Việt Nam, In-đô-nê-xi-a, Xin-ga-po,... Một số điểm du lịch nổi tiếng trong khu vực là đền Ăng-co Vát (Cam-pu-chia), vịnh Hạ Long (Việt Nam), Ba-li (In-đô-nê-xi-a), Ba-gan (Mi-an-ma), Cu-a-la Lăm-pơ (Ma-lai-xi-a), Băng Cốc (Thái Lan),...” (Nguồn: Sách Địa Lí 11)",
+                items: [
+                    { key: "a", text: "Đông Nam Á phát triển cả du lịch tự nhiên và du lịch văn hóa.", ans: true, exp: "Đúng. Kết hợp cả danh lam thắng cảnh tự nhiên (Vịnh Hạ Long, Bali) và di sản văn hóa - lịch sử (Angkor Wat, Bagan)." },
+                    { key: "b", text: "Đông Nam Á có nhiều địa điểm, công trình được UNESCO công nhận là di sản thế giới.", ans: true, exp: "Đúng. Vịnh Hạ Long, quần thể Angkor, cố đô Bagan, phố cổ Hội An... đều là Di sản Thế giới." },
+                    { key: "c", text: "Du lịch biển, đảo là một lợi thế của khu vực Đông Nam Á.", ans: true, exp: "Đúng. Khu vực có đường bờ biển dài, hàng vạn hòn đảo nhiệt đới đẹp và ấm áp quanh năm." },
+                    { key: "d", text: "Du lịch Đông Nam Á đóng góp không đáng kể vào GDP ngành dịch vụ của khu vực do đây là ngành non trẻ.", ans: false, exp: "Sai. Du lịch đóng góp rất lớn (hơn 393 tỉ USD năm 2019, thu hút ~10% khách quốc tế toàn cầu)." }
+                ]
+            },
+            {
+                id: 5,
+                passage: "Năm 1957, Cộng đồng kinh tế châu Âu được thành lập với 6 quốc gia thành viên. Năm 1967, tổ chức này hợp nhất với Cộng đồng Than và Thép châu Âu và Cộng đồng Nguyên tử châu Âu thành Cộng đồng châu Âu (tiền thân của EU). Ngày 1-11-1993, Hiệp ước Ma-xtrích có hiệu lực, là cột mốc đánh dấu sự thành lập chính thức của EU. Năm 2021, EU có 27 quốc gia thành viên, chiếm khoảng 5,8% số dân và đóng góp 17,8% GDP toàn thế giới. Sau 47 năm là thành viên, Anh đã rời khỏi EU vào tháng 1-2020. (Trích SGK Địa lí 11 – Kết nối tri thức với cuộc sống, tr. 37)",
+                items: [
+                    { key: "a", text: "Cộng đồng kinh tế châu Âu được thành lập vào năm 1957 với 6 quốc gia thành viên ban đầu.", ans: true, exp: "Đúng. Thông tin nêu rõ ở câu mở đầu đoạn trích." },
+                    { key: "b", text: "Tính đến năm 2021, Liên minh châu Âu (EU) bao gồm 27 quốc gia thành viên.", ans: true, exp: "Đúng. Sau sự kiện Brexit tháng 1/2020, EU có 27 thành viên." },
+                    { key: "c", text: "Năm 2021, tổng quy mô GDP của Liên minh châu Âu chiếm chưa đầy 10% GDP toàn thế giới.", ans: false, exp: "Sai. Năm 2021, EU đóng góp tới 17,8% GDP toàn thế giới." },
+                    { key: "d", text: "Việc Vương quốc Anh rời khỏi EU vào đầu năm 2020 làm giảm quy mô diện tích, dân số của EU và đòi hỏi hai bên phải kí kết thoả thuận thương mại mới.", ans: true, exp: "Đúng. Anh là nền kinh tế lớn nên khi rời EU làm giảm diện tích, dân số, GDP khối và hai bên phải thiết lập quan hệ thương mại mới." }
+                ]
+            },
+            {
+                id: 6,
+                passage: "Đông Nam Á có số dân đông, chiếm khoảng 8,6% số dân thế giới (năm 2020). Tỉ lệ tăng tự nhiên của dân số trong khu vực có xu hướng giảm nhưng vẫn còn ở mức cao. Khu vực Đông Nam Á có cơ cấu dân số trẻ, tạo nên nguồn lao động dồi dào, dự trữ lao động lớn. Một số quốc gia đang trong quá trình già hoá dân số, đặt ra các vấn đề về an sinh xã hội và chăm sóc y tế. Mật độ dân số trung bình là 148 người/km² (năm 2020), phân bố không đều giữa đồng bằng và miền núi. (Trích SGK Địa lí 11 – Kết nối tri thức với cuộc sống, tr. 49 - 51)",
+                items: [
+                    { key: "a", text: "Năm 2020, quy mô dân số khu vực Đông Nam Á chiếm khoảng 8,6% tổng số dân toàn thế giới.", ans: true, exp: "Đúng. Dẫn chứng trực tiếp từ đoạn tư liệu." },
+                    { key: "b", text: "Mật độ dân số trung bình của khu vực Đông Nam Á năm 2020 đạt mức 148 người/km².", ans: true, exp: "Đúng. Cao hơn nhiều so với mức trung bình của thế giới." },
+                    { key: "c", text: "Dân cư Đông Nam Á phân bố rất đồng đều giữa các vùng đồng bằng châu thổ và khu vực đồi núi cao.", ans: false, exp: "Sai. Dân cư phân bố không đều: tập trung rất đông ở đồng bằng châu thổ, ven biển và thưa thớt ở vùng núi cao." },
+                    { key: "d", text: "Cơ cấu dân số trẻ mang lại cho Đông Nam Á nguồn lao động dồi dào và thị trường tiêu thụ lớn nhưng gây sức ép nặng nề lên giải quyết việc làm.", ans: true, exp: "Đúng. Đây là mặt thuận lợi và thách thức điển hình của cơ cấu dân số trẻ." }
+                ]
+            },
+            {
+                id: 7,
+                passage: "Trải qua quá trình phát triển lâu dài, quy mô của Liên minh châu Âu (EU) ngày càng mở rộng về cả số thành viên, diện tích, số dân và GDP. Năm 2021, GDP của EU chiếm 17,8% GDP toàn cầu và lớn thứ ba trên thế giới sau Hoa Kỳ và Trung Quốc. GDP/người đạt mức cao (38.234 USD), gấp 3,1 lần mức trung bình thế giới.",
+                items: [
+                    { key: "a", text: "Tính đến năm 2021, Liên minh châu Âu (EU) có 28 quốc gia thành viên.", ans: false, exp: "Sai. Năm 2021 EU chỉ còn 27 quốc gia thành viên do Anh đã rời khối vào đầu năm 2020." },
+                    { key: "b", text: "Từ khi thành lập đến năm 2021, số lượng thành viên của Liên minh châu Âu (EU) liên tục tăng lên.", ans: false, exp: "Sai. Số thành viên tăng từ 6 lên 28 (năm 2013), nhưng sau đó giảm xuống còn 27 vào năm 2020 do Brexit." },
+                    { key: "c", text: "Liên minh châu Âu (EU) là một trong các trung tâm kinh tế hàng đầu thế giới.", ans: true, exp: "Đúng. Quy mô GDP đứng thứ 3 thế giới và GDP/người rất cao." },
+                    { key: "d", text: "Các hoạt động thương mại, tài chính ngân hàng, đầu tư nước ngoài của Liên minh châu Âu có ảnh hưởng mạnh mẽ đến nền kinh tế toàn cầu.", ans: true, exp: "Đúng. EU giữ vai trò chi phối lớn trong thương mại, đầu tư FDI và tài chính quốc tế." }
+                ]
+            },
+            {
+                id: 8,
+                passage: "Hầu hết lãnh thổ Đông Nam Á nằm trong khu vực nội chí tuyến của hai bán cầu (phần lãnh thổ đất liền và hải đảo kéo dài từ khoảng vĩ tuyến 28°B đến khoảng vĩ tuyến 10°N); nằm trong khu vực khí hậu gió mùa châu Á; là cầu nối giữa Ấn Độ Dương và Thái Bình Dương, giữa lục địa Á – Âu với lục địa Ô-xtrây-li-a. Đông Nam Á còn là nơi có các tuyến đường biển quốc tế quan trọng đi qua và là nơi giao thoa của các nền văn hoá lớn trên thế giới.",
+                items: [
+                    { key: "a", text: "Vị trí nội chí tuyến đã quy định khí hậu chính của Đông Nam Á là nhiệt đới.", ans: true, exp: "Đúng. Lãnh thổ trải dài trong vùng nội chí tuyến nên nhận được lượng bức xạ Mặt Trời lớn, nền nhiệt cao quanh năm." },
+                    { key: "b", text: "Vị trí địa lí của Đông Nam Á khiến cho khu vực này có nhiều động đất, núi lửa.", ans: true, exp: "Đúng. Nằm kề sát vành đai lửa Thái Bình Dương và nơi tiếp giáp các mảng kiến tạo." },
+                    { key: "c", text: "Đông Nam Á có nguồn sinh vật đa dạng là do có sự giao thoa giữa các vành đai sinh khoáng.", ans: false, exp: "Sai. Giao thoa vành đai sinh khoáng tạo ra tài nguyên khoáng sản phong phú; còn sinh vật đa dạng là do giao thoa các luồng sinh vật và khí hậu nhiệt đới ẩm." },
+                    { key: "d", text: "Đặc điểm vị trí của Đông Nam Á giúp khu vực trở thành khu vực kinh tế năng động trên thế giới.", ans: true, exp: "Đúng. Vị trí địa - kinh tế thuận lợi thu hút đầu tư, giao thương quốc tế và hội nhập mạnh mẽ." }
+                ]
+            },
+            {
+                id: 9,
+                passage: "Nền nông nghiệp Đông Nam Á là nền nông nghiệp nhiệt đới với lịch sử phát triển lâu đời. Nơi đây có nhiều điều kiện thuận lợi để phát triển ngành nông nghiệp như sự đa dạng về các dạng địa hình, khí hậu; đất đai màu mỡ; diện tích mặt nước lớn; nguồn lao động dồi dào. Trồng trọt là ngành chính trong sản xuất nông nghiệp của phần lớn các nước Đông Nam Á. Các cây trồng chính là lúa gạo, cây công nghiệp và cây ăn quả.",
+                items: [
+                    { key: "a", text: "Nguồn lao động dồi dào là nhân tố chủ yếu hình thành và phát triển nền nông nghiệp nhiệt đới của khu vực Đông Nam Á.", ans: false, exp: "Sai. Điều kiện tự nhiên (khí hậu nhiệt đới nóng ẩm, đất đai màu mỡ) mới là nhân tố nền tảng quyết định tính chất nhiệt đới của nông nghiệp." },
+                    { key: "b", text: "Lúa gạo là cây lương thực truyền thống và quan trọng nhất của khu vực Đông Nam Á.", ans: true, exp: "Đúng. Lúa gạo giữ vai trò chủ đạo trong cơ cấu cây lương thực." },
+                    { key: "c", text: "Cây công nghiệp của Đông Nam Á đa dạng, chủ yếu phục vụ nhu cầu tiêu dùng tại chỗ.", ans: false, exp: "Sai. Cây công nghiệp (cao su, cà phê, hồ tiêu, cọ dầu...) chủ yếu để xuất khẩu thu ngoại tệ." },
+                    { key: "d", text: "Ngành trồng trọt có vai trò quan trọng nhằm đảm bảo vấn đề an ninh lương thực của khu vực Đông Nam Á.", ans: true, exp: "Đúng. Trồng trọt cung cấp nguồn lương thực tại chỗ cho hơn 670 triệu dân và xuất khẩu." }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 3. DỮ LIỆU PHẦN III: 16 CÂU TRẮC NGHIỆM TRẢ LỜI NGẮN (TÍNH TOÁN)
+        // =========================================================================
+        const part3Data = [
+            {
+                id: 1,
+                q: "Tổng GDP của thế giới năm 2024 là 110 983 tỉ USD, của EU là 19 497 tỉ USD. Hãy cho biết GDP của EU chiếm bao nhiêu phần trăm so với GDP toàn thế giới năm 2024 (làm tròn kết quả đến một chữ số thập phân).",
+                unit: "%",
+                ans: "17,6",
+                accept: [17.6],
+                tolerance: 0.05,
+                steps: "Công thức: Tỉ trọng (%) = (GDP của EU / GDP thế giới) × 100\nPhép tính: (19 497 / 110 983) × 100 = 17,5675...%\nLàm tròn đến 1 chữ số thập phân: 17,6%"
+            },
+            {
+                id: 2,
+                q: "Năm 2024, số dân của Phi-líp-pin là 115,8 triệu người, số dân thành thị là 64,3 triệu người. Hãy cho biết tỉ lệ dân thành thị của Phi-líp-pin năm 2024 là bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).",
+                unit: "%",
+                ans: "55,5",
+                accept: [55.5],
+                tolerance: 0.05,
+                steps: "Công thức: Tỉ lệ dân thành thị (%) = (Số dân thành thị / Tổng số dân) × 100\nPhép tính: (64,3 / 115,8) × 100 = 55,5267...%\nLàm tròn đến 1 chữ số thập phân: 55,5%"
+            },
+            {
+                id: 3,
+                q: "Cho bảng số liệu: Diện tích và số dân của Lào và Việt Nam năm 2024 (Lào: Diện tích 230,8 nghìn km², Dân số 7,8 triệu người; Việt Nam: Diện tích 331,3 nghìn km², Dân số 101,3 triệu người). Cho biết chênh lệch mật độ dân số giữa Việt Nam và Lào năm 2024 là bao nhiêu người/km² (làm tròn kết quả đến hàng đơn vị).",
+                unit: "người/km²",
+                ans: "272",
+                accept: [272],
+                tolerance: 0.5,
+                steps: "1. Đổi đơn vị dân số ra người (hoặc chia triệu người × 1000 cho nghìn km²):\n- Mật độ dân số Việt Nam = (101,3 × 1000) / 331,3 ≈ 305,765 người/km²\n- Mật độ dân số Lào = (7,8 × 1000) / 230,8 ≈ 33,795 người/km²\n2. Chênh lệch mật độ = 305,765 - 33,795 = 271,97 ≈ 272 người/km²"
+            },
+            {
+                id: 4,
+                q: "Năm 2024, sản lượng cao su của thế giới là 14,5 triệu tấn, trong đó khu vực Đông Nam Á là 11,0 triệu tấn. Hãy cho biết tỉ trọng sản lượng cao su của khu vực Đông Nam Á so với thế giới năm 2024 là bao nhiêu phần trăm (làm tròn kết quả đến một chữ số thập phân).",
+                unit: "%",
+                ans: "75,9",
+                accept: [75.9],
+                tolerance: 0.05,
+                steps: "Công thức: Tỉ trọng (%) = (Sản lượng ĐNÁ / Sản lượng thế giới) × 100\nPhép tính: (11,0 / 14,5) × 100 = 75,862...%\nLàm tròn đến 1 chữ số thập phân: 75,9%"
+            },
+            {
+                id: 5,
+                q: "Cho bảng số liệu trị giá XNK của EU (tỉ USD): Năm 2010 (Xuất khẩu: 5865; Nhập khẩu: 5633); Năm 2024 (Xuất khẩu: 9663,2; Nhập khẩu: 8897). Cán cân xuất nhập khẩu hàng hóa và dịch vụ của EU năm 2024 so với năm 2010 tăng thêm bao nhiêu tỉ USD (làm tròn kết quả đến hàng đơn vị).",
+                unit: "tỉ USD",
+                ans: "534",
+                accept: [534],
+                tolerance: 0.5,
+                steps: "Công thức: Cán cân XNK = Xuất khẩu - Nhập khẩu\n- Cán cân XNK năm 2024 = 9663,2 - 8897 = 766,2 tỉ USD\n- Cán cân XNK năm 2010 = 5865 - 5633 = 232 tỉ USD\n- Mức tăng thêm = 766,2 - 232 = 534,2 ≈ 534 tỉ USD"
+            },
+            {
+                id: 6,
+                q: "Năm 2021, GDP của EU đạt 17 177,4 tỉ USD và GDP của thế giới đạt 96 513,1 tỉ USD. Dựa vào số liệu trên, hãy cho biết GDP của EU chiếm bao nhiêu phần trăm so với GDP của thế giới? (Làm tròn kết quả đến 1 chữ số thập phân).",
+                unit: "%",
+                ans: "17,8",
+                accept: [17.8],
+                tolerance: 0.05,
+                steps: "Phép tính: (17 177,4 / 96 513,1) × 100 = 17,7979...%\nLàm tròn đến 1 chữ số thập phân: 17,8%"
+            },
+            {
+                id: 7,
+                q: "Quy mô GDP theo giá hiện hành của Khu vực Đông Nam Á năm 2019 là 3 314,1 tỉ USD và năm 2020 là 3 083,3 tỉ USD. Cho biết quy mô GDP của khu vực Đông Nam Á năm 2020 giảm bao nhiêu tỉ USD so với năm 2019 (làm tròn kết quả đến hàng đơn vị).",
+                unit: "tỉ USD",
+                ans: "231",
+                accept: [231],
+                tolerance: 0.5,
+                steps: "Phép tính: 3 314,1 - 3 083,3 = 230,8 tỉ USD\nLàm tròn đến hàng đơn vị: 231 tỉ USD"
+            },
+            {
+                id: 8,
+                q: "Trị giá xuất, nhập khẩu của Đông Nam Á (tỉ USD): Năm 2010 (XK: 1 244,9; NK: 1 119,4); Năm 2020 (XK: 1 676,3; NK: 1 526,6). Cho biết tổng trị giá xuất, nhập khẩu hàng hoá và dịch vụ của khu vực Đông Nam Á năm 2020 tăng bao nhiêu tỉ USD so với năm 2010 (làm tròn kết quả đến hàng đơn vị).",
+                unit: "tỉ USD",
+                ans: "839",
+                accept: [839],
+                tolerance: 0.5,
+                steps: "- Tổng kim ngạch XNK năm 2020 = 1 676,3 + 1 526,6 = 3 202,9 tỉ USD\n- Tổng kim ngạch XNK năm 2010 = 1 244,9 + 1 119,4 = 2 364,3 tỉ USD\n- Mức tăng = 3 202,9 - 2 364,3 = 838,6 ≈ 839 tỉ USD"
+            },
+            {
+                id: 9,
+                q: "Năm 2021, trị giá xuất khẩu hàng hoá và dịch vụ của EU đạt 8 651,9 tỉ USD, trong khi tổng trị giá xuất khẩu hàng hoá và dịch vụ của toàn thế giới đạt 27 876,8 tỉ USD. Hãy tính tỉ trọng trị giá xuất khẩu của EU chiếm bao nhiêu phần trăm (%) toàn thế giới năm 2021? (Làm tròn kết quả đến hàng đơn vị).",
+                unit: "%",
+                ans: "31",
+                accept: [31],
+                tolerance: 0.5,
+                steps: "Phép tính: (8 651,9 / 27 876,8) × 100 = 31,036...%\nLàm tròn đến hàng đơn vị: 31%"
+            },
+            {
+                id: 10,
+                q: "Quy mô GDP theo giá hiện hành của EU năm 1957 đạt 1,1 nghìn tỉ USD, đến năm 2021 đạt 17,1 nghìn tỉ USD. Hãy tính quy mô GDP của EU năm 2021 gấp bao nhiêu lần so với năm 1957? (Làm tròn kết quả đến hàng đơn vị).",
+                unit: "lần",
+                ans: "16",
+                accept: [16],
+                tolerance: 0.5,
+                steps: "Phép tính: 17,1 / 1,1 = 15,5454... lần\nLàm tròn đến hàng đơn vị: 16 lần"
+            },
+            {
+                id: 11,
+                q: "Năm 2020, trị giá xuất khẩu hàng hoá và dịch vụ của khu vực Đông Nam Á đạt 1 676,3 tỉ USD, trị giá nhập khẩu đạt 1 526,6 tỉ USD. Hãy tính cán cân thương mại (trị giá xuất khẩu trừ đi trị giá nhập khẩu) của khu vực Đông Nam Á năm 2020 là bao nhiêu tỉ USD? (Làm tròn kết quả đến hàng đơn vị).",
+                unit: "tỉ USD",
+                ans: "150",
+                accept: [150],
+                tolerance: 0.5,
+                steps: "Công thức: Cán cân thương mại = Xuất khẩu - Nhập khẩu\nPhép tính: 1 676,3 - 1 526,6 = 149,7 tỉ USD\nLàm tròn đến hàng đơn vị: 150 tỉ USD"
+            },
+            {
+                id: 12,
+                q: "Năm 2020, sản lượng cao su của khu vực Đông Nam Á đạt 10,7 triệu tấn, trong khi tổng sản lượng cao su của toàn thế giới đạt 14,0 triệu tấn. Hãy tính tỉ trọng sản lượng cao su của Đông Nam Á chiếm bao nhiêu phần trăm (%) so với toàn thế giới năm 2020? (Làm tròn kết quả đến hàng đơn vị).",
+                unit: "%",
+                ans: "76",
+                accept: [76],
+                tolerance: 0.5,
+                steps: "Phép tính: (10,7 / 14,0) × 100 = 76,428...%\nLàm tròn đến hàng đơn vị: 76%"
+            },
+            {
+                id: 13,
+                q: "Năm 2021, quy mô GDP của Liên minh châu Âu (EU) là 17,2 nghìn tỉ USD. Dân số của EU cùng năm là 447,1 triệu người. Hãy cho biết, thu nhập bình quân đầu người (GDP/người) của EU năm 2021 là bao nhiêu nghìn USD/người? (Làm tròn kết quả đến hàng đơn vị).",
+                unit: "nghìn USD/người",
+                ans: "38",
+                accept: [38],
+                tolerance: 0.5,
+                steps: "Đổi đơn vị: 17,2 nghìn tỉ USD = 17 200 tỉ USD = 17 200 000 triệu USD\nPhép tính: 17 200 000 / 447,1 = 38 470,14 USD/người = 38,47 nghìn USD/người\nLàm tròn đến hàng đơn vị: 38 nghìn USD/người"
+            },
+            {
+                id: 14,
+                q: "Quy mô GDP của Liên minh châu Âu năm 2004 đạt 11,4 nghìn tỉ USD và năm 2021 đạt 17,2 nghìn tỉ USD. Cho biết tốc độ tăng trưởng quy mô GDP của Liên minh châu Âu năm 2021 là bao nhiêu phần trăm? Lấy năm 2004 = 100% (Làm tròn kết quả đến hàng đơn vị).",
+                unit: "%",
+                ans: "151",
+                accept: [151],
+                tolerance: 0.5,
+                steps: "Công thức: Tốc độ tăng trưởng (%) = (Giá trị năm 2021 / Giá trị năm 2004) × 100\nPhép tính: (17,2 / 11,4) × 100 = 150,877...%\nLàm tròn đến hàng đơn vị: 151%"
+            },
+            {
+                id: 15,
+                q: "Sản lượng lúa gạo năm 2020 của Đông Nam Á đạt 190,1 triệu tấn và của Thế giới đạt 769,2 triệu tấn. Cho biết tỉ trọng sản lượng lúa gạo của khu vực Đông Nam Á trong cơ cấu sản lượng lúa gạo của thế giới là bao nhiêu phần trăm? (Làm tròn kết quả đến hàng đơn vị).",
+                unit: "%",
+                ans: "25",
+                accept: [25],
+                tolerance: 0.5,
+                steps: "Phép tính: (190,1 / 769,2) × 100 = 24,7139...%\nLàm tròn đến hàng đơn vị: 25%"
+            },
+            {
+                id: 16,
+                q: "Theo Ngân hàng Thế giới, vào năm 2020, trị giá xuất khẩu và nhập khẩu hàng hóa và dịch vụ của khu vực Đông Nam Á lần lượt đạt 1676,3 tỉ USD và 1526,6 tỉ USD. Hãy cho biết, cán cân thương mại của khu vực Đông Nam Á năm 2020 là bao nhiêu tỉ USD? (Làm tròn kết quả đến hàng đơn vị).",
+                unit: "tỉ USD",
+                ans: "150",
+                accept: [150],
+                tolerance: 0.5,
+                steps: "Phép tính: 1676,3 - 1526,6 = 149,7 tỉ USD\nLàm tròn đến hàng đơn vị: 150 tỉ USD"
+            }
+        ];
+
+        // =========================================================================
+        // 4. DỮ LIỆU PHẦN B: 8 CÂU TỰ LUẬN (ĐÁP ÁN CHI TIẾT CHUẨN 1,5 ĐIỂM/CÂU)
+        // =========================================================================
+        const part4Data = [
+            {
+                id: 1,
+                title: "Câu 1 (1,5 điểm). Nêu mục tiêu tổng quát và bốn quyền tự do cơ bản trong thị trường chung châu Âu của Liên minh châu Âu (EU).",
+                content: `
+                    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-ocean-800 mb-1">1. Mục tiêu tổng quát của Liên minh châu Âu (0,5 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Theo Hiệp ước Ma-xtrích (1993), mục tiêu của EU là xây dựng và phát triển một khu vực <strong>tự do, an ninh và công lí</strong>, gắn kết chặt chẽ giữa các nước thành viên.</li>
+                                <li>Thúc đẩy sự phát triển kinh tế - xã hội cân bằng, bền vững; tăng cường sự đoàn kết, hòa bình và nâng cao vị thế của EU trên trường quốc tế.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-ocean-800 mb-1">2. Bốn quyền tự do cơ bản trong thị trường chung châu Âu (1,0 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Tự do di chuyển:</strong> Công dân EU được tự do đi lại, cư trú, học tập và tìm kiếm việc làm tại bất kì quốc gia thành viên nào trong liên minh.</li>
+                                <li><strong>Tự do lưu thông dịch vụ:</strong> Các dịch vụ như vận tải, du lịch, ngân hàng, bảo hiểm, viễn thông... được tự do cung cấp trên toàn bộ thị trường EU.</li>
+                                <li><strong>Tự do lưu thông hàng hóa:</strong> Sản phẩm sản xuất tại một nước thành viên được tự do buôn bán, lưu thông trong toàn EU mà không phải chịu thuế quan hay hạn ngạch.</li>
+                                <li><strong>Tự do lưu thông tiền vốn:</strong> Các hạn chế đối với giao dịch thanh toán, chuyển tiền và đầu tư xuyên biên giới giữa các nước thành viên được bãi bỏ hoàn toàn.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                title: "Câu 2 (1,5 điểm). Trình bày nguyên nhân phát triển nhanh của ngành công nghiệp điện tử – tin học ở khu vực Đông Nam Á.",
+                content: `
+                    <div class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                        <p class="font-semibold text-ocean-800">Ngành công nghiệp điện tử – tin học ở Đông Nam Á phát triển nhanh và trở thành ngành mũi nhọn nhờ các nguyên nhân chủ yếu sau:</p>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Nguồn lao động dồi dào và trẻ:</strong> Đông Nam Á có quy mô dân số đông, cơ cấu dân số trẻ, lực lượng lao động dồi dào, cần cù, khả năng tiếp thu nhanh khoa học – kĩ thuật và chi phí nhân công cạnh tranh.</li>
+                            <li><strong>Thu hút mạnh vốn đầu tư trực tiếp nước ngoài (FDI):</strong> Các quốc gia trong khu vực (Xin-ga-po, Ma-lai-xi-a, Thái Lan, Việt Nam, Phi-líp-pin...) có chính sách ưu đãi, môi trường đầu tư thông thoáng, thu hút nhiều tập đoàn công nghệ đa quốc gia hàng đầu thế giới (Samsung, Intel, Apple, Canon...) đặt nhà máy sản xuất và lắp ráp.</li>
+                            <li><strong>Chính sách ưu tiên phát triển của các chính phủ:</strong> Các nước chú trọng đầu tư nâng cấp cơ sở hạ tầng (khu công nghiệp, khu công nghệ cao, hạ tầng viễn thông, cảng biển), đào tạo nhân lực chất lượng cao và đẩy mạnh chuyển đổi số.</li>
+                            <li><strong>Nhu cầu thị trường lớn:</strong> Thị trường tiêu thụ nội địa rộng lớn cùng nhu cầu xuất khẩu thiết bị điện tử, linh kiện bán dẫn toàn cầu không ngừng gia tăng.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                title: "Câu 3 (1,5 điểm). Phân tích những ảnh hưởng tích cực và tiêu cực của quá trình đô thị hóa đến sự phát triển kinh tế - xã hội của khu vực Đông Nam Á.",
+                content: `
+                    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-brand-700 mb-1">1. Ảnh hưởng tích cực (0,75 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Về kinh tế:</strong> Thúc đẩy tăng trưởng kinh tế và chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hóa, hiện đại hóa (tăng tỉ trọng công nghiệp và dịch vụ). Các đô thị là trung tâm kinh tế, thương mại, tài chính và thu hút vốn đầu tư lớn.</li>
+                                <li><strong>Về xã hội:</strong> Tạo ra nhiều việc làm mới, nâng cao thu nhập và chất lượng cuộc sống của người dân; mở rộng khả năng tiếp cận các dịch vụ y tế, giáo dục, văn hóa hiện đại; lan tỏa lối sống văn minh đô thị.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-rose-700 mb-1">2. Ảnh hưởng tiêu cực (0,75 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Quá tải cơ sở hạ tầng:</strong> Tốc độ đô thị hóa nhanh và mang tính tự phát ở một số nước gây ùn tắc giao thông, quá tải hệ thống điện, nước, y tế, trường học.</li>
+                                <li><strong>Vấn đề xã hội:</strong> Gia tăng áp lực giải quyết việc làm, tỉ lệ thất nghiệp và thiếu việc làm ở đô thị; thiếu nhà ở, hình thành các khu nhà ổ chuột và làm nảy sinh các tệ nạn xã hội.</li>
+                                <li><strong>Môi trường:</strong> Gây ô nhiễm môi trường không khí, nguồn nước, rác thải đô thị và làm suy giảm diện tích đất nông nghiệp vùng ven đô.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                title: "Câu 4 (1,5 điểm). Phân tích những thuận lợi và khó khăn trong phát triển kinh tế của khu vực Đông Nam Á.",
+                content: `
+                    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-brand-700 mb-1">1. Thuận lợi (0,75 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Vị trí địa lí chiến lược:</strong> Cầu nối lục địa Á – Âu với Ô-xtrây-li-a, nằm trên tuyến hàng hải quốc tế sầm uất nối Ấn Độ Dương và Thái Bình Dương, thuận lợi mở rộng giao thương và hội nhập.</li>
+                                <li><strong>Tài nguyên thiên nhiên phong phú:</strong> Khí hậu nhiệt đới ẩm gió mùa, đất phù sa và đất feralit màu mỡ phát triển nông nghiệp nhiệt đới; tài nguyên khoáng sản (dầu mỏ, khí tự nhiên, thiếc, than...), tài nguyên rừng và biển giàu có.</li>
+                                <li><strong>Dân cư – xã hội:</strong> Dân số đông, cơ cấu dân số trẻ tạo nguồn lao động dồi dào và thị trường tiêu thụ rộng lớn; văn hóa đa dạng thuận lợi phát triển du lịch.</li>
+                                <li><strong>Hợp tác khu vực:</strong> Vai trò của tổ chức ASEAN ngày càng vững mạnh, thúc đẩy hợp tác nội khối và thu hút đầu tư nước ngoài.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-rose-700 mb-1">2. Khó khăn (0,75 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Thiên tai và biến đổi khí hậu:</strong> Thường xuyên chịu ảnh hưởng của bão, lũ lụt, hạn hán, động đất, sóng thần và nước biển dâng gây thiệt hại lớn cho sản xuất.</li>
+                                <li><strong>Kinh tế – kĩ thuật:</strong> Trình độ phát triển kinh tế còn chênh lệch lớn giữa các quốc gia; cơ sở hạ tầng một số nước chưa đồng bộ; trình độ khoa học – công nghệ còn hạn chế, phụ thuộc nhiều vào vốn và công nghệ nước ngoài.</li>
+                                <li><strong>Xã hội – môi trường:</strong> Sức ép dân số lên việc làm, y tế, giáo dục; vấn đề khai thác quá mức tài nguyên và ô nhiễm môi trường.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                title: "Câu 5 (1,5 điểm). Nêu những thuận lợi và khó khăn của vị trí địa lí, phạm vi lãnh thổ đối với sự phát triển kinh tế – xã hội của khu vực Đông Nam Á.",
+                content: `
+                    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-brand-700 mb-1">1. Thuận lợi (1,0 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Phát triển kinh tế biển và giao thương quốc tế:</strong> Nằm ở ngã tư đường hàng hải và hàng không quốc tế nối Thái Bình Dương với Ấn Độ Dương, cầu nối lục địa Á – Âu với Ô-xtrây-li-a; 10/11 quốc gia giáp biển nên rất thuận lợi phát triển vận tải biển, dịch vụ cảng, khai thác hải sản và du lịch biển.</li>
+                                <li><strong>Phát triển nông nghiệp nhiệt đới:</strong> Lãnh thổ nằm hoàn toàn trong vùng nội chí tuyến và chịu tác động của gió mùa châu Á nên nền nhiệt ẩm cao, thuận lợi phát triển nền nông nghiệp nhiệt đới đa dạng quanh năm.</li>
+                                <li><strong>Tài nguyên khoáng sản và sinh vật đa dạng:</strong> Nằm ở nơi giao thoa của các vành đai sinh khoáng lớn (Thái Bình Dương và Địa Trung Hải) và các luồng di cư sinh vật nên giàu khoáng sản và đa dạng sinh học.</li>
+                                <li><strong>Giao lưu văn hóa:</strong> Là nơi giao thoa của nhiều nền văn hóa lớn, tạo nên bản sắc văn hóa phong phú, hấp dẫn khách du lịch.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-rose-700 mb-1">2. Khó khăn (0,5 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Thiên tai khắc nghiệt:</strong> Nằm kề sát vành đai lửa Thái Bình Dương và ổ bão nhiệt đới nên thường xuyên xảy ra động đất, núi lửa, sóng thần, bão lớn, lũ lụt.</li>
+                                <li><strong>An ninh – chủ quyền:</strong> Vị trí địa chính trị nhạy cảm dễ xảy ra tranh chấp chủ quyền vùng biển, hải đảo và chịu sự cạnh tranh ảnh hưởng của các cường quốc.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                title: "Câu 6 (1,5 điểm). Trình bày tình hình phát triển và phân bố ngành công nghiệp của khu vực Đông Nam Á.",
+                content: `
+                    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-ocean-800 mb-1">1. Tình hình phát triển (0,75 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Tốc độ tăng trưởng nhanh:</strong> Công nghiệp đóng vai trò chủ đạo trong quá trình công nghiệp hóa, hiện đại hóa, đóng góp tỉ trọng ngày càng cao trong GDP của các quốc gia.</li>
+                                <li><strong>Cơ cấu ngành đa dạng, chuyển dịch tích cực:</strong> Giảm dần tỉ trọng các ngành khai thác tài nguyên thô; tăng nhanh tỉ trọng các ngành công nghiệp chế biến, chế tạo và công nghệ cao (điện tử – tin học, cơ khí chế tạo, hóa chất, dệt may, chế biến thực phẩm).</li>
+                                <li><strong>Động lực phát triển:</strong> Nhờ thu hút mạnh nguồn vốn đầu tư nước ngoài (FDI), chuyển giao công nghệ và tận dụng nguồn lao động trẻ dồi dào.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-ocean-800 mb-1">2. Phân bố một số ngành công nghiệp chính (0,75 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Công nghiệp điện tử – tin học:</strong> Phát triển mạnh và là ngành mũi nhọn ở Xin-ga-po, Ma-lai-xi-a, Thái Lan, Việt Nam, Phi-líp-pin...</li>
+                                <li><strong>Công nghiệp cơ khí chế tạo (sản xuất ô tô, đóng tàu, máy móc):</strong> Tập trung nhiều ở Thái Lan, In-đô-nê-xi-a, Ma-lai-xi-a, Xin-ga-po, Việt Nam.</li>
+                                <li><strong>Công nghiệp khai khoáng (dầu khí, than, thiếc...):</strong> Phân bố gắn với vùng mỏ ở In-đô-nê-xi-a, Ma-lai-xi-a, Bru-nây, Việt Nam, Mi-an-ma.</li>
+                                <li><strong>Công nghiệp sản xuất hàng tiêu dùng và chế biến thực phẩm:</strong> Phát triển rộng khắp ở hầu hết các quốc gia trong khu vực (Việt Nam, Thái Lan, In-đô-nê-xi-a, Phi-líp-pin...).</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 7,
+                title: "Câu 7 (1,5 điểm). Phân tích ảnh hưởng tích cực và tiêu cực của quy mô dân số khu vực Đông Nam Á đến sự phát triển kinh tế - xã hội của khu vực.",
+                content: `
+                    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-brand-700 mb-1">1. Khái quát & Ảnh hưởng tích cực (0,75 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Khái quát:</strong> Đông Nam Á là khu vực đông dân (khoảng 670 triệu người năm 2020, chiếm ~8,6% dân số thế giới) và có cơ cấu dân số trẻ.</li>
+                                <li><strong>Nguồn lao động dồi dào:</strong> Cung cấp lực lượng lao động đông đảo, trẻ, năng động cho các ngành kinh tế, đặc biệt là công nghiệp chế biến, dịch vụ và thu hút vốn đầu tư nước ngoài.</li>
+                                <li><strong>Thị trường tiêu thụ rộng lớn:</strong> Quy mô dân số lớn tạo ra sức mua nội địa khổng lồ, kích thích sản xuất hàng hóa và phát triển thương mại trong nước.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-rose-700 mb-1">2. Ảnh hưởng tiêu cực / Thách thức (0,75 điểm):</h4>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>Sức ép kinh tế – việc làm:</strong> Gây áp lực lớn lên vấn đề giải quyết việc làm, tỉ lệ thất nghiệp và thiếu việc làm còn cao; làm chậm tốc độ tăng GDP bình quân đầu người.</li>
+                                <li><strong>Áp lực phúc lợi xã hội:</strong> Tạo gánh nặng cho hệ thống giáo dục, đào tạo nghề, chăm sóc y tế, nhà ở và đảm bảo an sinh xã hội.</li>
+                                <li><strong>Tài nguyên và môi trường:</strong> Nhu cầu tiêu dùng và sản xuất lớn làm gia tăng khai thác tài nguyên thiên nhiên (rừng, đất, nguồn nước) và gây ô nhiễm môi trường.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 8,
+                title: "Câu 8 (1,5 điểm). Trình bày tình hình phát triển ngành giao thông đường bộ, đường sắt và đường hàng không của khu vực Đông Nam Á.",
+                content: `
+                    <div class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Giao thông đường bộ (0,5 điểm):</strong>
+                                <br>Giữ vai trò quan trọng trong vận chuyển hành khách và hàng hóa nội địa. Mạng lưới đường bộ được mở rộng, hiện đại hóa với nhiều tuyến cao tốc hiện đại và các tuyến đường bộ xuyên Á (kết nối Việt Nam, Lào, Cam-pu-chia, Thái Lan, Mi-an-ma, Ma-lai-xi-a, Xin-ga-po), thúc đẩy giao thương hành lang kinh tế Đông – Tây.
+                            </li>
+                            <li><strong>Giao thông đường sắt (0,5 điểm):</strong>
+                                <br>Chủ yếu tập trung ở bộ phận Đông Nam Á lục địa và một số đảo lớn (Gia-va, Xu-ma-tơ-ra của In-đô-nê-xi-a). Hiện nay, các nước đang đẩy mạnh nâng cấp đường sắt hiện có và đầu tư xây dựng các tuyến đường sắt đô thị (metro), đường sắt tốc độ cao kết nối quốc tế (như tuyến đường sắt Lào – Trung Quốc, đường sắt cao tốc ở In-đô-nê-xi-a...).
+                            </li>
+                            <li><strong>Giao thông đường hàng không (0,5 điểm):</strong>
+                                <br>Phát triển rất nhanh và năng động nhằm đáp ứng nhu cầu đi lại, du lịch và hội nhập quốc tế, đặc biệt quan trọng đối với các quốc gia hải đảo (In-đô-nê-xi-a, Phi-líp-pin). Khu vực có nhiều cảng hàng không quốc tế trung chuyển lớn hàng đầu châu Á và thế giới như: <strong>Changi (Xin-ga-po), Suvarnabhumi (Thái Lan), Kuala Lumpur (Ma-lai-xi-a), Jakarta (In-đô-nê-xi-a), Tân Sơn Nhất và Nội Bài (Việt Nam)</strong>.
+                            </li>
+                        </ul>
+                    </div>
+                `
+            }
+        ];
+
+        // =========================================================================
+        // 5. STATE MANAGEMENT & LOCAL STORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'dialy11_hk1_2627_state_v2';
+        let appState = {
+            isSubmitted: false,
+            p1Answers: {}, // { questionId: 'A' | 'B' | 'C' | 'D' }
+            p2Answers: {}, // { '1_a': true | false }
+            p3Answers: {}, // { questionId: '17,6' }
+            p1Filter: 'all',
+            allEssaysOpen: false
+        };
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn("Không thể lưu vào localStorage:", e);
+            }
+            updateHeaderStats();
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.warn("Lỗi đọc dữ liệu đã lưu:", e);
+            }
+        }
+
+        // =========================================================================
+        // 6. TAB NAVIGATION & RENDERING FUNCTIONS
+        // =========================================================================
+        function switchTab(tabName) {
+            ['part1', 'part2', 'part3', 'part4'].forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    sec.classList.remove('hidden');
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-slate-600', 'font-medium');
                 } else {
-                    msgBox.className = "result-msg incorrect";
-                    msgBox.innerHTML = (selected ? "✗ Sai rồi. " : "⚠️ Chưa chọn! ") + resultHtml;
+                    sec.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-slate-600', 'font-medium');
                 }
             });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- PART I RENDER & LOGIC ---
+        function setFilterP1(filterType) {
+            appState.p1Filter = filterType;
+            document.querySelectorAll('.filter-p1-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-ocean-700', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`filter-${filterType}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'text-ocean-700', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600');
+            }
+            renderPart1();
+        }
+
+        function toggleStudyModeP1() {
+            renderPart1();
+        }
+
+        function selectOptionP1(qId, optLetter) {
+            const studyMode = document.getElementById('study-mode-p1').checked;
+            if (studyMode || appState.isSubmitted) return;
+            appState.p1Answers[qId] = optLetter;
+            saveState();
+            renderPart1();
+        }
+
+        function renderPart1() {
+            const container = document.getElementById('p1-container');
+            const studyMode = document.getElementById('study-mode-p1').checked;
+            const revealAnswers = appState.isSubmitted || studyMode;
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            // Show/hide "Làm sai" filter based on whether answers are revealed
+            const wrongFilterBtn = document.getElementById('filter-wrong');
+            if (revealAnswers) {
+                wrongFilterBtn.classList.remove('hidden');
+            } else {
+                wrongFilterBtn.classList.add('hidden');
+                if (appState.p1Filter === 'wrong') {
+                    appState.p1Filter = 'all';
+                }
+            }
+
+            let doneCount = 0;
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            part1Data.forEach(item => {
+                const userAns = appState.p1Answers[item.id];
+                if (userAns) {
+                    doneCount++;
+                    if (userAns === item.ans) correctCount++;
+                    else wrongCount++;
+                }
+            });
+
+            document.getElementById('p1-stat-done').textContent = `${doneCount} / 67`;
+            document.getElementById('p1-stat-correct').textContent = revealAnswers ? correctCount : '—';
+            document.getElementById('p1-stat-wrong').textContent = revealAnswers ? wrongCount : '—';
+
+            const filtered = part1Data.filter(item => {
+                const userAns = appState.p1Answers[item.id];
+                if (appState.p1Filter === 'unanswered') return !userAns;
+                if (appState.p1Filter === 'wrong' && revealAnswers) return userAns && userAns !== item.ans;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-10 rounded-2xl border border-slate-200 text-center">
+                        <div class="w-12 h-12 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="check-circle" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-slate-700 font-semibold">Không có câu hỏi nào trong mục lọc này!</p>
+                        <button onclick="setFilterP1('all')" class="mt-3 px-4 py-2 bg-ocean-600 text-white text-xs font-semibold rounded-xl cursor-pointer">Hiển thị tất cả 67 câu</button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const userAns = appState.p1Answers[item.id];
+                const isCorrect = userAns === item.ans;
+
+                let cardBorder = "border-slate-200";
+                if (revealAnswers && !studyMode && userAns) {
+                    cardBorder = isCorrect ? "border-brand-400 bg-brand-50/20" : "border-rose-300 bg-rose-50/20";
+                } else if (!revealAnswers && userAns) {
+                    cardBorder = "border-ocean-300 bg-ocean-50/10";
+                }
+
+                const optionsHtml = item.opts.map((optText, idx) => {
+                    const letter = letters[idx];
+                    let optClass = "border-slate-200 hover:border-ocean-400 hover:bg-ocean-50/50 text-slate-700";
+                    let badgeClass = "bg-slate-100 text-slate-700";
+
+                    if (revealAnswers) {
+                        // Sau khi nộp bài hoặc bật chế độ ôn tập: hiện Đúng/Sai
+                        if (letter === item.ans) {
+                            optClass = "border-brand-500 bg-brand-50 text-brand-900 font-medium ring-1 ring-brand-500";
+                            badgeClass = "bg-brand-600 text-white";
+                        } else if (!studyMode && userAns === letter && letter !== item.ans) {
+                            optClass = "border-rose-500 bg-rose-50 text-rose-900 font-medium";
+                            badgeClass = "bg-rose-600 text-white";
+                        } else {
+                            optClass = "border-slate-200 opacity-75 text-slate-600";
+                        }
+                    } else {
+                        // Đang làm bài (chưa nộp): chỉ highlight đáp án đang chọn bằng màu xanh dương
+                        if (userAns === letter) {
+                            optClass = "border-ocean-500 bg-ocean-50 text-ocean-900 font-semibold ring-1 ring-ocean-500";
+                            badgeClass = "bg-ocean-600 text-white";
+                        }
+                    }
+
+                    const disabledAttr = (appState.isSubmitted || studyMode) ? 'disabled' : '';
+                    const cursorClass = (appState.isSubmitted || studyMode) ? 'cursor-default' : 'cursor-pointer';
+
+                    return `
+                        <button ${disabledAttr} onclick="selectOptionP1(${item.id}, '${letter}')" class="w-full text-left p-3 rounded-xl border ${optClass} transition flex items-start gap-3 ${cursorClass}">
+                            <span class="w-6 h-6 rounded-lg ${badgeClass} text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${letter}</span>
+                            <span class="text-sm leading-snug">${optText}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                const expHtml = revealAnswers ? `
+                    <div class="mt-3 p-3 rounded-xl bg-ocean-50/80 border border-ocean-200 text-xs sm:text-sm text-ocean-900 flex items-start gap-2.5">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-ocean-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="font-bold">Đáp án đúng: ${item.ans}.</span> ${item.exp}
+                        </div>
+                    </div>
+                ` : '';
+
+                let statusBadge = '';
+                if (revealAnswers && !studyMode) {
+                    if (!userAns) {
+                        statusBadge = `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold shrink-0">Chưa chọn</span>`;
+                    } else if (isCorrect) {
+                        statusBadge = `<span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold shrink-0">Đúng</span>`;
+                    } else {
+                        statusBadge = `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold shrink-0">Sai</span>`;
+                    }
+                } else if (!revealAnswers && userAns) {
+                    statusBadge = `<span class="px-2 py-0.5 rounded-full bg-ocean-100 text-ocean-700 text-xs font-semibold shrink-0">Đã chọn ${userAns}</span>`;
+                }
+
+                return `
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl border ${cardBorder} shadow-xs transition">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+                                <span class="inline-block px-2 py-0.5 rounded-md bg-ocean-100 text-ocean-800 font-bold text-xs mr-1.5">Câu ${item.id}</span>
+                                ${item.q}
+                            </h3>
+                            ${statusBadge}
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            ${optionsHtml}
+                        </div>
+                        ${expHtml}
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- PART II RENDER ---
+        function selectOptionP2(qId, itemKey, val) {
+            const studyMode = document.getElementById('study-mode-p2').checked;
+            if (studyMode || appState.isSubmitted) return;
+            appState.p2Answers[`${qId}_${itemKey}`] = val;
+            saveState();
+            renderPart2();
+        }
+
+        function renderPart2() {
+            const container = document.getElementById('p2-container');
+            const studyMode = document.getElementById('study-mode-p2').checked;
+            const revealAnswers = appState.isSubmitted || studyMode;
+
+            container.innerHTML = part2Data.map(qItem => {
+                let correctSubCount = 0;
+                let answeredSubCount = 0;
+
+                const rowsHtml = qItem.items.map(sub => {
+                    const key = `${qItem.id}_${sub.key}`;
+                    const userVal = appState.p2Answers[key];
+                    const hasAnswered = userVal !== undefined;
+                    if (hasAnswered) {
+                        answeredSubCount++;
+                        if (userVal === sub.ans) correctSubCount++;
+                    }
+
+                    const isSubCorrect = userVal === sub.ans;
+
+                    // Button styles
+                    let trueBtnClass = "border-slate-200 text-slate-600 hover:bg-slate-50";
+                    let falseBtnClass = "border-slate-200 text-slate-600 hover:bg-slate-50";
+
+                    if (revealAnswers) {
+                        if (sub.ans === true) {
+                            trueBtnClass = "bg-brand-600 text-white border-brand-600 font-bold shadow-xs";
+                            if (!studyMode && userVal === false) {
+                                falseBtnClass = "bg-rose-600 text-white border-rose-600 font-bold";
+                            }
+                        } else {
+                            falseBtnClass = "bg-brand-600 text-white border-brand-600 font-bold shadow-xs";
+                            if (!studyMode && userVal === true) {
+                                trueBtnClass = "bg-rose-600 text-white border-rose-600 font-bold";
+                            }
+                        }
+                    } else {
+                        // Đang làm bài (chưa nộp): chỉ highlight nút đã chọn màu xanh dương
+                        if (userVal === true) {
+                            trueBtnClass = "bg-ocean-600 text-white border-ocean-600 font-bold shadow-xs";
+                        } else if (userVal === false) {
+                            falseBtnClass = "bg-ocean-600 text-white border-ocean-600 font-bold shadow-xs";
+                        }
+                    }
+
+                    const subExp = revealAnswers ? `
+                        <div class="mt-2 text-xs ${isSubCorrect || studyMode ? 'text-brand-800 bg-brand-50 border-brand-200' : 'text-rose-800 bg-rose-50 border-rose-200'} border px-3 py-2 rounded-lg">
+                            <strong>Đáp án: ${sub.ans ? 'Đúng' : 'Sai'}.</strong> ${sub.exp}
+                        </div>
+                    ` : '';
+
+                    const disabledAttr = (appState.isSubmitted || studyMode) ? 'disabled' : '';
+                    const cursorClass = (appState.isSubmitted || studyMode) ? 'cursor-default' : 'cursor-pointer';
+
+                    return `
+                        <div class="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="text-sm text-slate-800 leading-relaxed">
+                                    <span class="font-bold text-ocean-700 mr-1">${sub.key})</span> ${sub.text}
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                                    <button ${disabledAttr} onclick="selectOptionP2(${qItem.id}, '${sub.key}', true)" class="px-3.5 py-1.5 rounded-lg border text-xs transition ${cursorClass} ${trueBtnClass}">Đúng</button>
+                                    <button ${disabledAttr} onclick="selectOptionP2(${qItem.id}, '${sub.key}', false)" class="px-3.5 py-1.5 rounded-lg border text-xs transition ${cursorClass} ${falseBtnClass}">Sai</button>
+                                </div>
+                            </div>
+                            ${subExp}
+                        </div>
+                    `;
+                }).join('');
+
+                let badgeHtml = '';
+                if (revealAnswers && !studyMode) {
+                    badgeHtml = `<span class="text-xs font-bold text-brand-700 bg-brand-100 px-2.5 py-1 rounded-full">Đúng ${correctSubCount}/4 ý</span>`;
+                } else if (!revealAnswers && answeredSubCount > 0) {
+                    badgeHtml = `<span class="text-xs font-semibold text-ocean-700 bg-ocean-50 px-2.5 py-1 rounded-full">Đã chọn ${answeredSubCount}/4 ý</span>`;
+                }
+
+                return `
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-ocean-600 text-white text-xs font-bold">Câu ${qItem.id}</span>
+                            ${badgeHtml}
+                        </div>
+                        <div class="p-3.5 sm:p-4 rounded-xl bg-ocean-50/60 border-l-4 border-ocean-500 text-sm text-slate-700 italic leading-relaxed mb-4">
+                            "${qItem.passage}"
+                        </div>
+                        <div class="space-y-2.5">
+                            ${rowsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- PART III RENDER ---
+        function handleInputP3(qId, value) {
+            if (appState.isSubmitted) return;
+            appState.p3Answers[qId] = value;
+            saveState();
+        }
+
+        function evaluateP3Item(item, rawVal) {
+            if (!rawVal || !rawVal.trim()) return false;
+            const normalized = parseFloat(rawVal.trim().replace(',', '.'));
+            if (isNaN(normalized)) return false;
+            return item.accept.some(acc => Math.abs(normalized - acc) <= item.tolerance);
+        }
+
+        function renderPart3() {
+            const container = document.getElementById('p3-container');
+            const studyMode = document.getElementById('study-mode-p3').checked;
+            const revealAnswers = appState.isSubmitted || studyMode;
+
+            container.innerHTML = part3Data.map(item => {
+                const rawVal = appState.p3Answers[item.id] || '';
+                const hasInput = rawVal.trim().length > 0;
+                const isCorrect = evaluateP3Item(item, rawVal);
+                
+                let cardClass = "border-slate-200";
+                let statusBadge = "";
+
+                if (revealAnswers) {
+                    if (!studyMode) {
+                        if (!hasInput) {
+                            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Chưa nhập</span>`;
+                        } else if (isCorrect) {
+                            cardClass = "border-brand-400 bg-brand-50/10";
+                            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 text-xs font-bold">Chính xác</span>`;
+                        } else {
+                            cardClass = "border-rose-300 bg-rose-50/10";
+                            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Chưa đúng</span>`;
+                        }
+                    }
+                } else if (hasInput) {
+                    cardClass = "border-ocean-300 bg-ocean-50/10";
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-ocean-100 text-ocean-700 text-xs font-semibold">Đã lưu đáp án</span>`;
+                }
+
+                const solutionHtml = revealAnswers ? `
+                    <div class="mt-3 p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs leading-relaxed">
+                        <div class="flex items-center justify-between mb-1.5 pb-1.5 border-b border-slate-700">
+                            <span class="text-brand-400 font-bold">Đáp án chuẩn: ${item.ans} ${item.unit}</span>
+                            <span class="text-slate-400">Hướng dẫn giải</span>
+                        </div>
+                        <pre class="font-sans whitespace-pre-wrap text-slate-200">${item.steps}</pre>
+                    </div>
+                ` : '';
+
+                const readonlyAttr = (appState.isSubmitted || studyMode) ? 'readonly' : '';
+                const inputBgClass = (appState.isSubmitted || studyMode) ? 'bg-slate-100 text-slate-700' : 'bg-white text-slate-900';
+
+                return `
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl border ${cardClass} shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="px-2.5 py-0.5 rounded-md bg-ocean-100 text-ocean-800 text-xs font-bold">Câu ${item.id}</span>
+                                ${statusBadge}
+                            </div>
+                            <p class="text-sm text-slate-800 leading-relaxed mb-4">${item.q}</p>
+                        </div>
+
+                        <div>
+                            <div class="relative">
+                                <input 
+                                    type="text" 
+                                    id="p3-input-${item.id}" 
+                                    value="${rawVal}" 
+                                    ${readonlyAttr}
+                                    oninput="handleInputP3(${item.id}, this.value)"
+                                    placeholder="Nhập kết quả số..." 
+                                    class="w-full px-3.5 py-2.5 pr-24 text-sm font-semibold rounded-xl border border-slate-300 ${inputBgClass} focus:border-ocean-500 focus:ring-2 focus:ring-ocean-200 outline-none"
+                                >
+                                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">${item.unit}</span>
+                            </div>
+                            ${solutionHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- PART IV (ESSAYS) RENDER ---
+        function toggleEssay(id) {
+            const body = document.getElementById(`essay-body-${id}`);
+            const icon = document.getElementById(`essay-icon-${id}`);
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                body.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function toggleAllEssays() {
+            appState.allEssaysOpen = !appState.allEssaysOpen;
+            const btn = document.getElementById('btn-toggle-essays');
+            btn.textContent = appState.allEssaysOpen ? "Thu gọn tất cả" : "Mở tất cả đáp án";
+            part4Data.forEach(item => {
+                const body = document.getElementById(`essay-body-${item.id}`);
+                const icon = document.getElementById(`essay-icon-${item.id}`);
+                if (appState.allEssaysOpen) {
+                    body.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    body.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        }
+
+        function renderPart4() {
+            const container = document.getElementById('p4-container');
+            container.innerHTML = part4Data.map(item => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <button onclick="toggleEssay(${item.id})" class="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-slate-50 transition cursor-pointer">
+                        <div class="flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${item.id}</span>
+                            <span class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${item.title}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-xs font-semibold text-ocean-600 shrink-0 bg-ocean-50 px-3 py-1.5 rounded-lg">
+                            <span class="hidden sm:inline">Gợi ý giải</span>
+                            <i id="essay-icon-${item.id}" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+                        </div>
+                    </button>
+                    <div id="essay-body-${item.id}" class="hidden px-4 sm:px-6 pb-5 pt-2 border-t border-slate-100 bg-slate-50/50">
+                        ${item.content}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 7. OVERALL SCORE & PROGRESS CALCULATION
+        // =========================================================================
+        function calculateResults() {
+            // Part I: 67 questions (max 4.5 pts)
+            let p1Done = 0;
+            let p1Correct = 0;
+            part1Data.forEach(q => {
+                if (appState.p1Answers[q.id]) {
+                    p1Done++;
+                    if (appState.p1Answers[q.id] === q.ans) p1Correct++;
+                }
+            });
+
+            // Part II: 9 questions (36 sub-items, max 3.5 pts)
+            let p2DoneQuestions = 0;
+            let p2SubDone = 0;
+            let p2SubCorrect = 0;
+            let p2RawPoints = 0;
+
+            part2Data.forEach(q => {
+                let subAnswered = 0;
+                let subCorrect = 0;
+                q.items.forEach(sub => {
+                    const val = appState.p2Answers[`${q.id}_${sub.key}`];
+                    if (val !== undefined) {
+                        subAnswered++;
+                        p2SubDone++;
+                        if (val === sub.ans) {
+                            subCorrect++;
+                            p2SubCorrect++;
+                        }
+                    }
+                });
+                if (subAnswered > 0) p2DoneQuestions++;
+                if (subCorrect === 1) p2RawPoints += 0.1;
+                else if (subCorrect === 2) p2RawPoints += 0.25;
+                else if (subCorrect === 3) p2RawPoints += 0.5;
+                else if (subCorrect === 4) p2RawPoints += 1.0;
+            });
+
+            // Part III: 16 questions (max 2.0 pts)
+            let p3Done = 0;
+            let p3Correct = 0;
+            part3Data.forEach(q => {
+                const val = appState.p3Answers[q.id];
+                if (val && val.trim().length > 0) {
+                    p3Done++;
+                    if (evaluateP3Item(q, val)) p3Correct++;
+                }
+            });
+
+            const scoreP1 = (p1Correct / 67) * 4.5;
+            const scoreP2 = (p2RawPoints / 9) * 3.5;
+            const scoreP3 = (p3Correct / 16) * 2.0;
+            const totalScore = scoreP1 + scoreP2 + scoreP3;
+
+            return {
+                p1Done, p1Correct, scoreP1,
+                p2DoneQuestions, p2SubDone, p2SubCorrect, scoreP2,
+                p3Done, p3Correct, scoreP3,
+                totalDone: p1Done + p2DoneQuestions + p3Done,
+                totalScore
+            };
+        }
+
+        function updateHeaderStats() {
+            const res = calculateResults();
+            const pct = Math.round((res.totalDone / 92) * 100);
+
+            document.getElementById('progress-count').textContent = res.totalDone;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            const headerScoreEl = document.getElementById('header-score-display');
+            const submitHeaderBtn = document.getElementById('btn-submit-header');
+            const resultBanner = document.getElementById('exam-result-banner');
+            const bottomSubmitBtns = document.querySelectorAll('.btn-submit-bottom');
+
+            if (appState.isSubmitted) {
+                headerScoreEl.textContent = `${res.totalScore.toFixed(2)} / 10.0`;
+                headerScoreEl.className = "text-sm font-extrabold text-brand-600";
+                submitHeaderBtn.classList.add('hidden');
+                bottomSubmitBtns.forEach(b => b.classList.add('hidden'));
+
+                // Show and populate result summary banner
+                resultBanner.classList.remove('hidden');
+                document.getElementById('res-total-score').textContent = res.totalScore.toFixed(2);
+                document.getElementById('res-p1-correct').textContent = res.p1Correct;
+                document.getElementById('res-p1-score').textContent = res.scoreP1.toFixed(2);
+                document.getElementById('res-p2-correct').textContent = res.p2SubCorrect;
+                document.getElementById('res-p2-score').textContent = res.scoreP2.toFixed(2);
+                document.getElementById('res-p3-correct').textContent = res.p3Correct;
+                document.getElementById('res-p3-score').textContent = res.scoreP3.toFixed(2);
+            } else {
+                headerScoreEl.textContent = "Chưa nộp bài";
+                headerScoreEl.className = "text-sm font-bold text-slate-500";
+                submitHeaderBtn.classList.remove('hidden');
+                bottomSubmitBtns.forEach(b => b.classList.remove('hidden'));
+                resultBanner.classList.add('hidden');
+            }
+        }
+
+        // =========================================================================
+        // 8. MODAL & TOAST UTILITIES
+        // =========================================================================
+        function openSubmitModal() {
+            if (appState.isSubmitted) return;
+            const res = calculateResults();
+            document.getElementById('modal-p1-status').textContent = `${res.p1Done} / 67 câu`;
+            document.getElementById('modal-p2-status').textContent = `${res.p2SubDone} / 36 ý`;
+            document.getElementById('modal-p3-status').textContent = `${res.p3Done} / 16 câu`;
+
+            const warnEl = document.getElementById('modal-warning-unanswered');
+            if (res.p1Done < 67 || res.p2SubDone < 36 || res.p3Done < 16) {
+                warnEl.classList.remove('hidden');
+            } else {
+                warnEl.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('submit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSubmitModal() {
+            const modal = document.getElementById('submit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmSubmit() {
+            appState.isSubmitted = true;
+            // Turn off study mode checkboxes if any were checked so user sees their own graded answers
+            document.getElementById('study-mode-p1').checked = false;
+            document.getElementById('study-mode-p2').checked = false;
+            document.getElementById('study-mode-p3').checked = false;
+
+            closeSubmitModal();
+            saveState();
+            renderPart1();
+            renderPart2();
+            renderPart3();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("Đã nộp bài thành công! Hãy xem kết quả và lời giải chi tiết.");
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmReset() {
+            appState = {
+                isSubmitted: false,
+                p1Answers: {},
+                p2Answers: {},
+                p3Answers: {},
+                p1Filter: 'all',
+                allEssaysOpen: false
+            };
+            document.getElementById('study-mode-p1').checked = false;
+            document.getElementById('study-mode-p2').checked = false;
+            document.getElementById('study-mode-p3').checked = false;
+            saveState();
+            setFilterP1('all');
+            renderPart2();
+            renderPart3();
+            renderPart4();
+            closeResetModal();
+            showToast("Đã làm mới bài thi! Bạn có thể bắt đầu làm lại.");
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // =========================================================================
+        // 9. INITIALIZATION
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            setFilterP1(appState.p1Filter || 'all');
+            renderPart2();
+            renderPart3();
+            renderPart4();
+            updateHeaderStats();
+            lucide.createIcons();
         });
-
-        const scoreDiv = document.getElementById('final-score');
-        scoreDiv.style.display = "block";
-        scoreDiv.innerHTML = `Kết quả: ${correctCount} / ${totalItems} ý đúng (${Math.round(correctCount/totalItems*100)}%)`;
-        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-    }
-
-    renderQuestions();
-</script>
-
+    </script>
 </body>
 </html>
